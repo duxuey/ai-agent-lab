@@ -38,15 +38,34 @@ QUESTIONS = [
     ("一个立方体切掉一个角，还剩几个顶点？", "10"),
 ]
 
+def norm(s: str) -> str:
+    """统一格式：去空格、去百分号、去句号，避免 '96%' 和 '96' 匹配不上。"""
+    for ch in " %％。.,，":
+        s = s.replace(ch, "")
+    return s.strip()
+
+
+def hit(answer: str, gt: str) -> bool:
+    return norm(gt) in norm(answer)
+
+
+def consistent(answers) -> bool:
+    """5 次答案是否完全一致：一致说明模型很确定（不一定正确）。"""
+    return len(set(answers)) == 1
+
+
 def main():
     single_hit = 0
     vote_hit = 0
+    same_count = 0
     for q, gt in QUESTIONS:
         answers = [ask(q) for _ in range(5)]
         first = answers[0]
         top = majority(answers)
-        s_ok = gt in first
-        v_ok = gt in top
+        if consistent(answers):
+            same_count += 1
+        s_ok = hit(first, gt)
+        v_ok = hit(top, gt)
         single_hit += s_ok
         vote_hit += v_ok
         print(f"\n题目: {q}")
@@ -56,6 +75,7 @@ def main():
     n = len(QUESTIONS)
     print(f"\n单次 {single_hit}/{n} = {single_hit/n:.0%}")
     print(f"投票 {vote_hit}/{n} = {vote_hit/n:.0%}")
+    print(f"5 次完全一致的题: {same_count}/{n}（一致≠正确）")
 
 def ask(question):
     r = client.chat.completions.create(
