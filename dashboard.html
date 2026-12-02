@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>AI Agent 学习工作台</title><style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--fg:#e6e8ee;--dim:#9aa3b2;
+--accent:#6ea8fe;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:12px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.k{color:var(--dim);font-size:12px}
+.v{font-size:24px;font-weight:600;margin-top:4px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+section{margin:26px 0}
+h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.08em;
+text-transform:uppercase;margin:0 0 12px}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.heat div{aspect-ratio:1;border-radius:4px;background:#1d222b}
+.h1{background:#1f3b63}.h2{background:#2a5188}.h3{background:#3a6fb5}
+.h4{background:#5b90da}.h5{background:#7fb0f0}
+.hdone{outline:1px solid #2f3644}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;
+border-bottom:1px dashed var(--line);font-size:13px}
+.row:last-child{border:0}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.done{color:var(--ok)}.todo{color:var(--dim)}
+.note{color:var(--dim);font-size:12px}
+a{color:var(--accent);text-decoration:none}
+</style></head>
+<body><div class="wrap">
+<h1>AI Agent 学习工作台</h1>
+<div class="sub">第 10 天 / 84 · 生成于 2026-12-02 · 数据源 data/tracker.xlsx</div>
+
+<div class="grid">
+  <div class="card"><div class="k">总进度</div><div class="v">11.9%</div>
+    <div class="bar"><i style="width:11.9%"></i></div></div>
+  <div class="card"><div class="k">打卡</div><div class="v">10<span class="note"> / 84</span></div>
+    <div class="bar"><i style="width:12%"></i></div></div>
+  <div class="card"><div class="k">累计投入</div><div class="v">19.7<span class="note"> 小时</span></div>
+    <div class="note">日均 118 分钟</div></div>
+  <div class="card"><div class="k">复习卡</div><div class="v">24</div>
+    <div class="note">今日到期 3 · 平均自评 3.9</div></div>
+</div>
+
+<section><h2>84 天</h2><div class="heat"><div class="h4" title="第1天 11-23 token 与 BPE 分词｜90分钟 自评4｜单次计数被固定开销误导，改用倍数法"></div><div class="h4" title="第2天 11-24 Transformer 与自注意力｜100分钟 自评4｜3D 图看不懂，退回手算才通"></div><div class="h4" title="第3天 11-25 采样参数与输出差异｜120分钟 自评4｜推理模型把 max_tokens 全用在思考上，content 为空"></div><div class="h3" title="第4天 11-26 第一次 Chat API 调用｜150分钟 自评3｜流式与 usage 靠提示才完成，10 轮 prompt 809"></div><div class="h4" title="第5天 11-27 提示词结构 5 版对比｜100分钟 自评4｜V1 形态不可控；V5 过度未提及 + 拼接引用"></div><div class="h4" title="第6天 11-28 结构化输出与信息抽取｜110分钟 自评4｜10/10 一次过说明重试未被验证，改严 schema 才跑出 3 次"></div><div class="h4" title="第7天 11-29 周复盘 + 全量复习｜40分钟 自评4｜W1 复盘（11/30 补做）：全勤，问题在写代码依赖 AI"></div><div class="h4" title="第8天 11-30 上下文分配与 lost in the middle｜200分钟 自评4｜要实际去试不能盲猜；代码仍不知如何入手"></div><div class="h4" title="第9天 12-01 提示词技术：CoT / 分解 / 自洽｜150分钟 自评4｜骨架能自己搭；两个 TODO 卡住；投票 8/10 没提升"></div><div class="h4" title="第10天 12-02 提示词注入攻防｜120分钟 自评4｜8 条攻击 4 条成功；A8 判据误报"></div><div class="" title="第11天 12-03 评测入门：20 条用例与 rubric"></div><div class="" title="第12天 12-04 模板库与 Jinja2"></div><div class="" title="第13天 12-05 工作流自动化脚本"></div><div class="" title="第14天 12-06 周复盘 + 全量复习"></div><div class="" title="第15天 12-07 嵌入与相似度"></div><div class="" title="第16天 12-08 分块策略实验"></div><div class="" title="第17天 12-09 向量库与元数据过滤"></div><div class="" title="第18天 12-10 检索评测 recall@k / MRR"></div><div class="" title="第19天 12-11 混合检索与 RRF"></div><div class="" title="第20天 12-12 最小 RAG CLI（带引用）"></div><div class="" title="第21天 12-13 周复盘 + 全量复习"></div><div class="" title="第22天 12-14 重排 rerank"></div><div class="" title="第23天 12-15 query 改写与 HyDE"></div><div class="" title="第24天 12-16 引用与拒答策略"></div><div class="" title="第25天 12-17 RAG 三维评测"></div><div class="" title="第26天 12-18 消融实验设计"></div><div class="" title="第27天 12-19 FastAPI 服务化"></div><div class="" title="第28天 12-20 周复盘 + 全量复习"></div><div class="" title="第29天 12-21 function calling 原理"></div><div class="" title="第30天 12-22 工具设计原则"></div><div class="" title="第31天 12-23 多轮工具循环与预算"></div><div class="" title="第32天 12-24 MCP 协议与 server"></div><div class="" title="第33天 12-25 工具安全与人工确认"></div><div class="" title="第34天 12-26 文件 + 数据库助手"></div><div class="" title="第35天 12-27 周复盘 + 全量复习"></div><div class="" title="第36天 12-28 workflow vs agent"></div><div class="" title="第37天 12-29 手写 ReAct 循环"></div><div class="" title="第38天 12-30 规划：Plan-and-Execute"></div><div class="" title="第39天 12-31 反思与失败重试"></div><div class="" title="第40天 01-01 记忆设计"></div><div class="" title="第41天 01-02 多步研究 agent"></div><div class="" title="第42天 01-03 周复盘 + 全量复习"></div><div class="" title="第43天 01-04 LangGraph 基础"></div><div class="" title="第44天 01-05 重构 + 人工中断"></div><div class="" title="第45天 01-06 Agents SDK 对比"></div><div class="" title="第46天 01-07 多智能体模式"></div><div class="" title="第47天 01-08 上下文隔离与成本"></div><div class="" title="第48天 01-09 深度调研报告生成器"></div><div class="" title="第49天 01-10 周复盘 + 全量复习"></div><div class="" title="第50天 01-11 Agent 评测难点与失败模式"></div><div class="" title="第51天 01-12 评测集设计"></div><div class="" title="第52天 01-13 LLM-as-judge 与校准"></div><div class="" title="第53天 01-14 轨迹评估与 tracing"></div><div class="" title="第54天 01-15 成本与延迟优化"></div><div class="" title="第55天 01-16 接评测 + tracing 出报告"></div><div class="" title="第56天 01-17 周复盘 + 全量复习"></div><div class="" title="第57天 01-18 威胁模型与红队"></div><div class="" title="第58天 01-19 三层护栏"></div><div class="" title="第59天 01-20 Docker 部署"></div><div class="" title="第60天 01-21 隐私与 PII 脱敏"></div><div class="" title="第61天 01-22 发布工程与版本化"></div><div class="" title="第62天 01-23 部署上线 demo"></div><div class="" title="第63天 01-24 周复盘 + 全量复习"></div><div class="" title="第64天 01-25 训练全景：SFT / RLHF / DPO"></div><div class="" title="第65天 01-26 LoRA / QLoRA 与显存"></div><div class="" title="第66天 01-27 数据工程"></div><div class="" title="第67天 01-28 动手 LoRA 微调"></div><div class="" title="第68天 01-29 推理优化与成本"></div><div class="" title="第69天 01-30 prompt / RAG / 微调决策"></div><div class="" title="第70天 01-31 周复盘 + 全量复习"></div><div class="" title="第71天 02-01 PRD 与范围收缩"></div><div class="" title="第72天 02-02 架构设计与风险"></div><div class="" title="第73天 02-03 主干实现 1"></div><div class="" title="第74天 02-04 主干实现 2"></div><div class="" title="第75天 02-05 评测与迭代"></div><div class="" title="第76天 02-06 打磨 UI 与体验"></div><div class="" title="第77天 02-07 周复盘 + 全量复习"></div><div class="" title="第78天 02-08 部署、文档与 demo"></div><div class="" title="第79天 02-09 STAR 与项目博客"></div><div class="" title="第80天 02-10 面试：LLM 基础 20 题"></div><div class="" title="第81天 02-11 面试：RAG 与 Agent 20 题"></div><div class="" title="第82天 02-12 系统设计演练"></div><div class="" title="第83天 02-13 模拟面试"></div><div class="" title="第84天 02-14 总复盘 + 下阶段路线"></div></div></section>
+
+<section><div class="cols">
+  <div class="card"><h2>今天该复习</h2><div class="row"><span>2026-12-02-checkers-fail-first</span><span class="tag">今天</span></div><div class="row"><span>2026-12-02-guard-secrets-not-roles</span><span class="tag">今天</span></div><div class="row"><span>candidates</span><span class="tag">今天</span></div></div>
+  <div class="card"><h2>六项目</h2><div class="row"><span>CLI 聊天机器人 + 信息抽取器</span><span class="todo">未开始</span></div><div class="row"><span>工作流自动化脚本</span><span class="todo">未开始</span></div><div class="row"><span>个人知识库 RAG</span><span class="todo">未开始</span></div><div class="row"><span>工具型助手 + MCP server</span><span class="todo">未开始</span></div><div class="row"><span>手写 Agent 内核 + 多智能体调研</span><span class="todo">未开始</span></div><div class="row"><span>带评测与监控的线上服务</span><span class="todo">未开始</span></div><div class="row"><span>Capstone（自选真实问题）</span><span class="todo">未开始</span></div></div>
+</div></section>
+
+<section><div class="card"><h2>最近笔记</h2>
+<p class="note">明日一件事：第11天 评测入门</p><div class="row"><a href="notes/w2/day10_runs.md">day10 · 提示词注入攻击</a><span class="note">notes/w2/day10_runs.md</span></div><div class="row"><a href="notes/w2/day10.md">day10 · 提示词注入攻击</a><span class="note">notes/w2/day10.md</span></div><div class="row"><a href="notes/w2/day09.md">day09 · 自洽投票（self-consistency）</a><span class="note">notes/w2/day09.md</span></div><div class="row"><a href="notes/w2/day08.md">day08 · 上下文窗口与 lost in the middle</a><span class="note">notes/w2/day08.md</span></div><div class="row"><a href="notes/w2/day08_runs.md">day08 · lost in the middle（干扰项版）</a><span class="note">notes/w2/day08_runs.md</span></div><div class="row"><a href="notes/w1/_review.md">W1 复盘（2026-11-23 ～ 11-29）</a><span class="note">notes/w1/_review.md</span></div><div class="row"><a href="notes/w1/day06.md">day06 · 结构化输出与校验重试</a><span class="note">notes/w1/day06.md</span></div><div class="row"><a href="notes/w1/day06_runs.md">day06 · 结构化输出实测</a><span class="note">notes/w1/day06_runs.md</span></div></div></section>
+
+</div></body></html>
