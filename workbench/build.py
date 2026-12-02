@@ -1,10 +1,11 @@
-r"""build.py — 读打卡表 / 复习卡 / 笔记，生成静态工作台 dashboard.html
+r"""build.py — 生成学习工作台 dashboard.html
 
-用法：
-    .\.venv\Scripts\python.exe workbench\build.py
+v2：菜单栏 / 带主题的 84 天格子 / 可复制的待办 / 笔记树与详情
 """
 
+import html as H
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -26,16 +27,13 @@ def load_days():
         if not isinstance(n, int):
             continue
         days.append({
-            "n": n,
-            "date": ws.cell(row=r, column=2).value,
-            "week": ws.cell(row=r, column=4).value,
-            "topic": ws.cell(row=r, column=6).value,
+            "n": n, "week": ws.cell(row=r, column=4).value,
+            "topic": ws.cell(row=r, column=6).value or "",
             "done": ws.cell(row=r, column=9).value == "✓",
-            "cards": ws.cell(row=r, column=10).value or 0,
             "minutes": ws.cell(row=r, column=11).value or 0,
             "score": ws.cell(row=r, column=12).value,
-            "note": ws.cell(row=r, column=13).value,
-            "tomorrow": ws.cell(row=r, column=14).value,
+            "note": ws.cell(row=r, column=13).value or "",
+            "tomorrow": ws.cell(row=r, column=14).value or "",
         })
     return days
 
@@ -50,7 +48,9 @@ def load_projects():
         name = ws.cell(row=r, column=2).value
         if not name:
             continue
-        out.append((name, ws.cell(row=r, column=3).value or "", ws.cell(row=r, column=4).value or "未开始"))
+        out.append((name, ws.cell(row=r, column=3).value or "",
+                    ws.cell(row=r, column=4).value or "未开始",
+                    ws.cell(row=r, column=5).value or ""))
     return out
 
 
@@ -59,67 +59,133 @@ def load_cards():
     state = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     files = sorted(x.name for x in CARDS.glob("*.md"))
     today = date.today()
-    due = []
-    for name, it in state.items():
-        nxt = it.get("next")
-        if nxt and date.fromisoformat(nxt) <= today:
-            due.append((name, (today - date.fromisoformat(nxt)).days))
-    # 还没登记进 .review.json 的新卡，视为今天到期
+    due, allp = [], []
     for name in files:
-        if name not in state:
-            due.append((name, 0))
-    return state, sorted(due, key=lambda x: -x[1]), len(files)
+        it = state.get(name)
+        nxt = it.get("next") if it else None
+        late = (today - date.fromisoformat(nxt)).days if nxt else 0
+        allp.append((name, nxt or "未登记", late if nxt else None))
+        if not it or (nxt and date.fromisoformat(nxt) <= today):
+            due.append((name, max(late, 0)))
+    return len(files), due, allp
 
 
-def load_notes(limit=8):
-    items = sorted(ROOT.glob("notes/w*/*.md"), key=lambda p: p.stat().st_mtime, reverse=True)
-    out = []
-    for p in items[:limit]:
+def md2html(text: str) -> str:
+    out, in_code, buf = [], False, []
+    for line in text.splitlines():
+        if line.strip().startswith("```"):
+            if in_code:
+                out.append("<pre>" + H.escape("\n".join(buf)) + "</pre>")
+                buf, in_code = [], False
+            else:
+                in_code = True
+            continue
+        if in_code:
+            buf.append(line)
+            continue
+        s = line.strip()
+        if not s:
+            continue
+        if s.startswith("#"):
+            lvl = min(len(s) - len(s.lstrip("#")), 4)
+            out.append(f"<h{lvl+2}>{H.escape(s.lstrip('#').strip())}</h{lvl+2}>")
+        elif s.startswith(("- ", "* ")):
+            out.append(f"<li>{H.escape(s[2:])}</li>")
+        else:
+            out.append(f"<p>{H.escape(s)}</p>")
+    if in_code:
+        out.append("<pre>" + H.escape("\n".join(buf)) + "</pre>")
+    txt = "\n".join(out)
+    txt = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", txt)
+    return txt
+
+
+def load_notes():
+    """按 notes/wN 分组"""
+    groups = {}
+    for p in sorted(ROOT.glob("notes/w*/*.md")):
+        wk = p.parent.name
         title = ""
         for line in p.read_text(encoding="utf-8").splitlines():
             if line.startswith("# "):
                 title = line[2:].strip()
                 break
-        out.append((p.relative_to(ROOT).as_posix(), title or p.stem))
-    return out
-
-
-def esc(s):
-    return (s if isinstance(s, str) else "").replace("&", "&amp;").replace("<", "&lt;")
+        groups.setdefault(wk, []).append((p.relative_to(ROOT).as_posix(), title or p.stem))
+    return dict(sorted(groups.items(), key=lambda kv: int(re.sub(r"\D", "", kv[0]) or 0)))
 
 
 CSS = """
-:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--fg:#e6e8ee;--dim:#9aa3b2;
+:root{--bg:#0e1014;--panel:#161920;--line:#252a34;--fg:#e7e9ef;--dim:#98a1b0;
 --accent:#6ea8fe;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);
-font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
-h1{font-size:20px;margin:0 0 4px}
-.sub{color:var(--dim);font-size:12px;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+font:14px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 20px 70px}
+h1{font-size:19px;margin:0 0 2px}
+.sub{color:var(--dim);font-size:12px;margin-bottom:18px}
+input.tab{display:none}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;
+position:sticky;top:0;background:var(--bg);padding-top:6px;z-index:5}
+nav label{padding:9px 16px;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent;
+font-size:13px}
+nav label:hover{color:var(--fg)}
+#t1:checked~nav label[for=t1],#t2:checked~nav label[for=t2],
+#t3:checked~nav label[for=t3],#t4:checked~nav label[for=t4],
+#t5:checked~nav label[for=t5]{color:var(--fg);border-color:var(--accent)}
+.panels>section{display:none}
+#t1:checked~.panels>#p1,#t2:checked~.panels>#p2,#t3:checked~.panels>#p3,
+#t4:checked~.panels>#p4,#t5:checked~.panels>#p5{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .k{color:var(--dim);font-size:12px}
-.v{font-size:24px;font-weight:600;margin-top:4px}
-.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
-.bar>i{display:block;height:100%;background:var(--accent)}
-section{margin:26px 0}
-h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.08em;
-text-transform:uppercase;margin:0 0 12px}
-.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
-.heat div{aspect-ratio:1;border-radius:4px;background:#1d222b}
-.h1{background:#1f3b63}.h2{background:#2a5188}.h3{background:#3a6fb5}
-.h4{background:#5b90da}.h5{background:#7fb0f0}
-.hdone{outline:1px solid #2f3644}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;
-border-bottom:1px dashed var(--line);font-size:13px}
-.row:last-child{border:0}
-.tag{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
-.done{color:var(--ok)}.todo{color:var(--dim)}
+.v{font-size:23px;font-weight:600;margin-top:2px}
 .note{color:var(--dim);font-size:12px}
-a{color:var(--accent);text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:9px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+h2{font-size:12px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}
+.weeks{display:flex;flex-direction:column;gap:6px}
+.wrow{display:grid;grid-template-columns:44px repeat(7,1fr);gap:6px;align-items:stretch}
+.wlab{color:var(--dim);font-size:11px;display:flex;align-items:center}
+.cell{border-radius:8px;padding:6px 7px;min-height:56px;background:#1b202a;
+border:1px solid transparent;overflow:hidden}
+.cell b{display:block;font-size:11px;color:var(--dim);font-weight:600}
+.cell span{display:block;font-size:11px;line-height:1.35;margin-top:2px}
+.cell.h1{background:#173154}.cell.h2{background:#1f4373}.cell.h3{background:#2a5b96}
+.cell.h4{background:#3d78bd}.cell.h5{background:#5f9ae0;color:#0b1220}
+.cell.h5 b,.cell.h5 span{color:#0b1220}
+.cell.today{border-color:var(--accent)}
+.cell.empty{background:#12161d;border:1px dashed #232833}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;
+padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.row:last-child{border:0}
+.tag{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.btn{border:1px solid var(--line);background:#1d2330;color:var(--fg);border-radius:7px;
+padding:4px 10px;font-size:12px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.done{color:var(--ok)}.todo{color:var(--dim)}.late{color:var(--bad)}
+details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel)}
+summary{cursor:pointer;padding:10px 14px;font-size:13px}
+summary::marker{color:var(--dim)}
+details .body{padding:2px 16px 14px;border-top:1px solid var(--line)}
+details h2,details h3,details h4{margin:12px 0 6px;font-size:13px;color:var(--fg);
+letter-spacing:0;text-transform:none}
+details pre{background:#0d1117;border:1px solid var(--line);border-radius:8px;
+padding:10px;overflow:auto;font-size:12px}
+details li{margin-left:18px}
+.wk{color:var(--dim);font-size:12px;margin:16px 0 8px}
 """
+
+JS = """
+function cp(t){navigator.clipboard.writeText(t).then(function(){
+  var b=document.getElementById('tip');b.textContent='已复制：'+t;b.style.opacity=1;
+  setTimeout(function(){b.style.opacity=0},1800);
+});}
+"""
+
+
+def esc(s):
+    return H.escape(str(s or ""))
 
 
 def main():
@@ -130,75 +196,123 @@ def main():
     avg = sum(scores) / len(scores) if scores else 0
     today = date.today()
     current = min(max((today - START).days + 1, 1), TOTAL)
-    pct = round(len(done) / TOTAL * 100, 1)
+    pct = len(done) / TOTAL * 100
 
-    state, due, card_total = load_cards()
+    card_total, due, allp = load_cards()
     projects = load_projects()
     notes = load_notes()
-    p_done = sum(1 for _, _, s in projects if s == "完成")
 
-    cells = []
-    for d in days:
-        s = d["score"] if isinstance(d["score"], int) else 0
-        cls = f"h{s}" if d["done"] else ""
-        tip = f"第{d['n']}天 {d['date']:%m-%d} {d['topic']}"
-        if d["done"]:
-            tip += f"｜{d['minutes']}分钟 自评{d['score']}｜{d['note'] or ''}"
-        cells.append(f'<div class="{cls}" title="{esc(tip)}"></div>')
+    by_n = {d["n"]: d for d in days}
+    rows = []
+    for w in range(1, 13):
+        cells = []
+        for i in range(7):
+            n = (w - 1) * 7 + i + 1
+            if n > TOTAL:
+                cells.append('<div class="cell empty"></div>')
+                continue
+            d = by_n.get(n, {})
+            topic = (d.get("topic") or "").replace("周复盘 + 全量复习", "周复盘")[:9]
+            score = d.get("score") if isinstance(d.get("score"), int) else 0
+            cls = f"h{score}" if d.get("done") else ""
+            if n == current:
+                cls += " today"
+            cells.append(f'<div class="cell {cls}" title="{esc(d.get("note"))}">'
+                         f'<b>第{n}天</b><span>{esc(topic)}</span></div>')
+        rows.append(f'<div class="wrow"><div class="wlab">W{w}</div>{"".join(cells)}</div>')
 
     due_rows = "".join(
-        f'<div class="row"><span>{esc(n[:-3])}</span><span class="tag">'
-        f'{"逾期" + str(late) + "天" if late else "今天"}</span></div>'
-        for n, late in due[:8]
-    ) or '<div class="row note">今天没有到期卡片</div>'
+        f'<div class="row"><span>{esc(n[:-3])}</span><span class="tag '
+        f'{("late" if late else "")}">{"逾期" + str(late) + "天" if late else "今天"}</span>'
+        f'<button class="btn" onclick="cp(\'review_due.py --done {esc(n[:-3])}\')">完成</button></div>'
+        for n, late in due
+    ) or '<div class="row note">今天没有到期卡片 🎉</div>'
+    all_names = " ".join(n[:-3] for n, _ in due)
 
     proj_rows = "".join(
-        f'<div class="row"><span>{esc(n)}</span>'
+        f'<div class="row"><span>{esc(n)}<br><span class="note">{esc(crit)[:46]}</span></span>'
         f'<span class="{"done" if s == "完成" else "todo"}">{esc(s)}</span></div>'
-        for n, wk, s in projects
+        for n, wk, s, crit in projects
     ) or '<div class="row note">暂无项目</div>'
 
-    note_rows = "".join(
-        f'<div class="row"><a href="{p}">{esc(t)}</a>'
-        f'<span class="note">{p}</span></div>' for p, t in notes
-    )
+    note_html = []
+    for wk, items in notes.items():
+        note_html.append(f'<div class="wk">{esc(wk.upper())} · {len(items)} 篇</div>')
+        for path, title in items:
+            body = md2html((ROOT / path).read_text(encoding="utf-8"))
+            note_html.append(
+                f'<details><summary>{esc(title)} <span class="note">{esc(path)}</span></summary>'
+                f'<div class="body">{body}</div></details>')
 
-    last = done[-1] if done else None
-    tomorrow = (last or {}).get("tomorrow") or "—"
+    card_rows = "".join(
+        f'<div class="row"><span>{esc(n[:-3])}</span><span class="tag '
+        f'{("late" if late and late > 0 else "todo")}">'
+        f'{("未登记" if late is None else ("逾期" + str(late) + "天" if late > 0 else "今天到期"))}</span></div>'
+        for n, nxt, late in allp
+    ) or '<div class="row note">暂无卡片</div>'
 
-    html = f"""<!doctype html>
-<html lang="zh"><head><meta charset="utf-8">
-<title>AI Agent 学习工作台</title><style>{CSS}</style></head>
-<body><div class="wrap">
+    last = done[-1] if done else {}
+    html = f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent 学习工作台</title><style>{CSS}</style></head><body><div class="wrap">
 <h1>AI Agent 学习工作台</h1>
-<div class="sub">第 {current} 天 / {TOTAL} · 生成于 {today:%Y-%m-%d} · 数据源 data/tracker.xlsx</div>
+<div class="sub">第 {current} 天 / {TOTAL} · {today:%Y-%m-%d} · 数据源 data/tracker.xlsx</div>
 
-<div class="grid">
-  <div class="card"><div class="k">总进度</div><div class="v">{pct}%</div>
-    <div class="bar"><i style="width:{pct}%"></i></div></div>
-  <div class="card"><div class="k">打卡</div><div class="v">{len(done)}<span class="note"> / {TOTAL}</span></div>
-    <div class="bar"><i style="width:{len(done) / TOTAL * 100:.0f}%"></i></div></div>
-  <div class="card"><div class="k">累计投入</div><div class="v">{minutes / 60:.1f}<span class="note"> 小时</span></div>
-    <div class="note">日均 {minutes / max(len(done), 1):.0f} 分钟</div></div>
-  <div class="card"><div class="k">复习卡</div><div class="v">{card_total}</div>
-    <div class="note">今日到期 {len(due)} · 平均自评 {avg:.1f}</div></div>
+<input class="tab" type="radio" name="t" id="t1" checked>
+<input class="tab" type="radio" name="t" id="t2">
+<input class="tab" type="radio" name="t" id="t3">
+<input class="tab" type="radio" name="t" id="t4">
+<input class="tab" type="radio" name="t" id="t5">
+<nav>
+  <label for="t1">概览</label><label for="t2">每日待办</label>
+  <label for="t3">学习内容</label><label for="t4">卡片</label><label for="t5">项目</label>
+</nav>
+
+<div class="panels">
+<section id="p1">
+  <div class="grid">
+    <div class="card"><div class="k">总进度</div><div class="v">{pct:.1f}%</div>
+      <div class="bar"><i style="width:{pct:.0f}%"></i></div></div>
+    <div class="card"><div class="k">打卡</div><div class="v">{len(done)}<span class="note"> / {TOTAL}</span></div>
+      <div class="bar"><i style="width:{pct:.0f}%"></i></div></div>
+    <div class="card"><div class="k">累计投入</div><div class="v">{minutes / 60:.1f}<span class="note"> 小时</span></div>
+      <div class="note">日均 {minutes / max(len(done), 1):.0f} 分钟</div></div>
+    <div class="card"><div class="k">复习卡</div><div class="v">{card_total}</div>
+      <div class="note">到期 {len(due)} · 平均自评 {avg:.1f}</div></div>
+  </div>
+  <h2>84 天</h2>
+  <div class="weeks">{''.join(rows)}</div>
+</section>
+
+<section id="p2">
+  <div class="grid">
+    <div class="card"><div class="k">今日主题</div>
+      <div class="v" style="font-size:16px">{esc(by_n.get(current, {}).get('topic', '—'))}</div>
+      <div class="note">第 {current} 天</div></div>
+    <div class="card"><div class="k">明日一件事</div>
+      <div class="v" style="font-size:15px">{esc(last.get('tomorrow', '—'))}</div></div>
+  </div>
+  <h2>今天该复习（{len(due)}）</h2>
+  <div class="card">{due_rows}
+    <div style="margin-top:12px"><button class="btn" onclick="cp('review_due.py --done {all_names}')">复制全部完成命令</button>
+    <span id="tip" class="note" style="opacity:0;margin-left:8px"></span></div>
+  </div>
+  <p class="note">静态页面不能直接改数据。点「完成」会复制命令，粘到终端回车即可。</p>
+</section>
+
+<section id="p3">{''.join(note_html)}</section>
+
+<section id="p4"><div class="card">{card_rows}</div></section>
+
+<section id="p5"><div class="card">{proj_rows}</div></section>
 </div>
 
-<section><h2>84 天</h2><div class="heat">{''.join(cells)}</div></section>
-
-<section><div class="cols">
-  <div class="card"><h2>今天该复习</h2>{due_rows}</div>
-  <div class="card"><h2>六项目</h2>{proj_rows}</div>
-</div></section>
-
-<section><div class="card"><h2>最近笔记</h2>
-<p class="note">明日一件事：{esc(tomorrow)}</p>{note_rows}</div></section>
-
+<script>{JS}</script>
 </div></body></html>"""
 
     OUT.write_text(html, encoding="utf-8")
-    print(f"ok: {OUT}  ({len(html)} 字节)")
-    print(f"打卡 {len(done)}/{TOTAL} · {minutes} 分钟 · 自评 {avg:.1f} · 卡片 {card_total} · 到期 {len(due)}")
+    print(f"ok: {OUT} ({len(html)} 字节)")
+    print(f"打卡 {len(done)}/{TOTAL} · {minutes} 分钟 · 卡片 {card_total} · 到期 {len(due)} · 笔记 {sum(len(v) for v in notes.values())} 篇")
 
 
 if __name__ == "__main__":
