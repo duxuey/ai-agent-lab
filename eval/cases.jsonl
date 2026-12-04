@@ -1,0 +1,5 @@
+{"id": "c1", "input": "产品周会：张伟说登录改版灰度 10%。李娜说退出按钮问题我来跟，11 月 30 日前给结论。王强说支付回调日志缺失，我去找陈明要权限，本周内搞定。", "n_items": 2, "owners": ["李娜", "王强"]}
+{"id": "c2", "input": "今天天气不错，中午吃了拉面，晚上打算看个电影。", "n_items": 0, "owners": []}
+{"id": "c3", "input": "   ", "n_items": 0, "owners": []}
+{"id": "c4", "input": "Design review: Alice will draft the new onboarding flow by Friday. Bob will add the missing analytics event this week.", "n_items": 2, "owners": ["Alice", "Bob"]}
+{"id": "c5", "input": "会上提到帮助中心有一批链接失效，需要有人扫一遍。", "n_items": 1, "owners": ["未提及"]}
