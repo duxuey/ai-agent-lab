@@ -9,7 +9,7 @@
 {"id": "c9", "input": "李娜和王强一起负责支付回调改造，12/12 前上线。", "n_items": 1, "owners": ["李娜"], "todo_keywords": ["支付"]}
 {"id": "c10", "input": "赵敏牵头、陈静配合，完成季度数据盘点，12/20 前。", "n_items": 1, "owners": ["赵敏"], "todo_keywords": ["盘点"]}
 {"id": "c11", "input": "接口联调由王强和张伟共同负责，本周内完成。", "n_items": 1, "owners": ["王强"], "todo_keywords": ["联调"]}
-{"id": "c12", "input": "Standup: Alice will fix the login redirect bug by Tuesday. Bob will review the API spec today. Carol is blocked on design.", "n_items": 2, "owners": ["Alice", "Bob"], "todo_keywords": ["login", "API"]}
+{"id": "c12", "input": "Standup: Alice will fix the login redirect bug by Tuesday. Bob will review the API spec today. Carol is blocked on design.", "n_items": 2, "owners": ["Alice", "Bob"], "todo_keywords": ["登录", "API"]}
 {"id": "c13", "input": "Sprint planning: Dave owns the migration script, due Friday. Erin owns the dashboard refresh, due next Wednesday. Frank will write release notes.", "n_items": 3, "owners": ["Dave", "Erin", "Frank"], "todo_keywords": ["migration", "dashboard", "release"]}
 {"id": "c14", "input": "Mike will confirm the vendor contract by Dec 10. Sarah will send the invoice today. Tom needs the legal review before signing.", "n_items": 3, "owners": ["Mike", "Sarah", "Tom"], "todo_keywords": ["合同", "发票", "审查"]}
 {"id": "c15", "input": "张伟：下周三之前把方案发我。李娜：好，我来写。", "n_items": 1, "owners": ["李娜"], "todo_keywords": ["方案"]}

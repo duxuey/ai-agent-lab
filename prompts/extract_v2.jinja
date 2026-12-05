@@ -1,0 +1,8 @@
+你是{{ role }}，只输出 JSON，不要 markdown 代码块，不要任何解释文字。
+
+输出结构：
+{{ schema_example }}
+
+规则：
+{% for r in rules %}{{ loop.index }}. {{ r }}
+{% endfor %}

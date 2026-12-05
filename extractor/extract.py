@@ -1,6 +1,6 @@
-"""extract.py — 抽取待办，带 schema 校验与失败重试
+"""extract.py — 抽取待办，带 prompt 模板、schema 校验与失败重试
 
-流程：调 API → json.loads → Pydantic 校验 → 失败则把错误回灌给模型重试。
+流程：渲染 prompt 模板 → 调 API → json.loads → Pydantic 校验 → 失败回灌重试。
 """
 
 import json
@@ -8,6 +8,7 @@ import os
 import sys
 from pathlib import Path
 
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from pydantic import ValidationError
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -24,18 +25,46 @@ from extractor.schema import ExtractionResult
 
 client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.deepseek.com")
 
-SYSTEM = """你是信息抽取器，只输出 JSON，不要 markdown 代码块，不要任何解释文字。
+# ---------- prompt 模板 ----------
+PROMPT_DIR = ROOT / "prompts"
+PROMPT_VERSION = "extract_v2"      # 改这里即可回滚到 v1
 
-输出结构：
-{"items": [{"todo": "待办内容", "owner": "责任人", "due": "截止时间", "evidence": "逐字摘抄的原文依据"}], "note": "补充说明"}
+_env = Environment(
+    loader=FileSystemLoader(str(PROMPT_DIR)),
+    undefined=StrictUndefined,
+    trim_blocks=True,
+    lstrip_blocks=True,
+)
 
-规则：
-1. owner 和 due 原文没写就填「未提及」，不要猜测、不要推断。
-2. evidence 必须从原文逐字摘抄，不得改写、不得拼接不相邻的句子。
-3. 一段原文里有多条待办就输出多条；没有待办就输出空数组。
-4. 进展汇报、背景说明不是待办。待办必须有明确动作，最好有责任人。
-"""
+ROLE = "信息抽取器"
 
+SCHEMA_EXAMPLE = (
+    '{"items": [{"todo": "待办内容", "owner": "责任人", '
+    '"due": "截止时间", "evidence": "逐字摘抄的原文依据"}], "note": "补充说明"}'
+)
+
+RULES_V1 = [
+    "owner 和 due 原文没写就填「未提及」，不要猜测、不要推断。",
+    "evidence 必须从原文逐字摘抄，不得改写、不得拼接不相邻的句子。",
+    "一段原文里有多条待办就输出多条；没有待办就输出空数组。",
+    "进展汇报、背景说明不是待办。待办必须有明确动作，最好有责任人。",
+]
+
+RULES_BY_VERSION = {
+    "extract_v1": RULES_V1,
+    "extract_v2": RULES_V1 + [
+        "谁提出要求不等于谁执行：责任人取承诺执行的那个人的名字。",
+    ],
+}
+
+
+def render_system(version: str = PROMPT_VERSION) -> str:
+    return _env.get_template(f"{version}.jinja").render(
+        role=ROLE, schema_example=SCHEMA_EXAMPLE, rules=RULES_BY_VERSION[version]
+    )
+
+
+SYSTEM = render_system()
 MAX_ATTEMPTS = 3
 
 
@@ -64,8 +93,6 @@ def extract_once(text: str):
             last_err = f"JSON 解析失败：{e}"
         except ValidationError as e:
             last_err = f"JSON 校验失败：{e.errors()[:3]}"
-
-        # 把错误回灌，让模型自己修
         messages.append({"role": "assistant", "content": raw})
         messages.append(
             {"role": "user", "content": f"你的输出不合法：{last_err}\n请修正，只输出合法 JSON。"}
@@ -95,20 +122,6 @@ def main():
     ok_count = sum(1 for r in rows if r[1])
     avg_attempts = sum(r[2] for r in rows) / len(rows)
     print(f"\n合法率 {ok_count}/{len(rows)}  平均尝试 {avg_attempts:.2f}")
-
-    lines = [
-        "# day06 · 结构化输出实测",
-        "",
-        f"样本 {len(rows)} 条，合法率 {ok_count}/{len(rows)}，平均尝试 {avg_attempts:.2f}",
-        "",
-        "| # | 成功 | 尝试次数 | 条目数 | 错误 |",
-        "|---|---|---|---|---|",
-    ]
-    for i, ok, attempts, n, err in rows:
-        lines.append(f"| {i} | {'✓' if ok else '✗'} | {attempts} | {n} | {err[:60]} |")
-    out = ROOT / "notes" / "w1" / "day06_runs.md"
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("已写入", out)
 
 
 if __name__ == "__main__":

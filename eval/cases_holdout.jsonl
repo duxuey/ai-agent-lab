@@ -1,4 +1,4 @@
-{"id": "h1", "input": "Sprint review: 王强 and Alice will co-own the payment migration, due Dec 12. 李娜 needs to update the FAQ.", "n_items": 2, "owners": ["王强", "李娜"], "todo_keywords": ["payment", "FAQ"]}
+{"id": "h1", "input": "Sprint review: 王强 and Alice will co-own the payment migration, due Dec 12. 李娜 needs to update the FAQ.", "n_items": 2, "owners": ["王强", "李娜"], "todo_keywords": ["支付", "FAQ"]}
 {"id": "h2", "input": "张伟说压测报告这次不用写了，跳过。", "n_items": 0, "owners": [], "todo_keywords": []}
 {"id": "h3", "input": "下周一把这版发给客户，之前先让法务过一遍。", "n_items": 2, "owners": ["未提及"], "todo_keywords": ["客户", "法务"]}
 {"id": "h4", "input": "会上回顾了上季度数据、讨论了组织架构、聊了招聘计划、看了竞品动态、评了三个方案、确认了预算范围、讨论了办公地点、回顾了客户投诉、也提到了培训安排。最后只定了一件事：赵敏本周五前把季度总结写完。", "n_items": 1, "owners": ["赵敏"], "todo_keywords": ["总结"]}

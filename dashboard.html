@@ -649,9 +649,31 @@ json.loads → pydantic 校验
 <li>用例错：跑出来结果怪，你会怀疑</li>
 <li>判据错：跑出来「失败」，你会去改 prompt，把好模型改坏</li>
 <p>所以判据写完，先拿「已知会通过的输出」和「已知会失败的输出」各喂一次。</p>
-<h4>下一步</h4>
-<p>模板工程：把 system prompt 抽成 Jinja2 模板，带版本号。</p></div></details><details><summary>评测结果（主集） <span class="note">notes/w2/day12_runs.md</span></summary><div class="body"><h3>评测结果（主集）</h3>
-<p>通过 19/20 = 95%</p>
+<h4>模板工程（下午）</h4>
+<pre>prompts/
+├─ extract_v1.jinja   # 4 条规则，行为与硬编码一致
+├─ extract_v2.jinja   # 加第 5 条：谁提出 ≠ 谁执行
+└─ CHANGELOG.md       # 每版改了什么、为什么、怎么回滚</pre>
+<p>`extract.py` 改为 Jinja2 渲染（`StrictUndefined`，变量名写错直接报错），</p>
+<p>`PROMPT_VERSION = &quot;extract_v2&quot;`。</p>
+<p><b>回滚方式：改这一行。</b> 不用 git revert，不用改模板内容。</p>
+<h5>效果</h5>
+<p>| 版本 | 主集 | 关键变化 |</p>
+<p>|---|---|---|</p>
+<p>| v1 | 19/20 | c17 失败（把提要求的人当执行人）|</p>
+<p>| v2 | <b>20/20</b> | 加规则 5 后 c17 通过 |</p>
+<p>| hold-out | <b>4/4</b> | 修掉 h1 的判据语言问题后 |</p>
+<h4>判据的语言坑（第 6、7 次翻车）</h4>
+<p>英文输入 → 模型输出<b>中文</b> → 英文关键词永远匹配不上。</p>
+<li>c12：`login` 对不上「修复登录重定向 bug」</li>
+<li>h1：`payment` 对不上「共同负责支付迁移」</li>
+<p><b>规则：关键词要按「模型实际输出的语言」写，不是按输入语言写。</b></p>
+<p>更稳的做法（W8 再用）：判据里做中英同义词表，或者用 LLM-as-judge 而不是关键词匹配。</p>
+<h4>一个诚实提醒</h4>
+<p>hold-out 到今天已经被看了两次（第一次 4/4，第二次修判据后 4/4）。</p>
+<p><b>被看过的 hold-out 就不再是 hold-out。</b></p>
+<p>W4 建评测集时要新做 8–10 条，从建好到定稿<b>一次也不跑</b>，最后跑一次才算泛化分数。</p></div></details><details><summary>评测结果（主集） <span class="note">notes/w2/day12_runs.md</span></summary><div class="body"><h3>评测结果（主集）</h3>
+<p>通过 20/20 = 100%</p>
 <p>| 用例 | 结果 | 原因 | 尝试 |</p>
 <p>|---|---|---|---|</p>
 <p>| c1 | ✓ | ok | 1 |</p>
@@ -670,7 +692,7 @@ json.loads → pydantic 校验
 <p>| c14 | ✓ | ok | 1 |</p>
 <p>| c15 | ✓ | ok | 1 |</p>
 <p>| c16 | ✓ | ok | 1 |</p>
-<p>| c17 | ✗ | 条目数 2 != 1 | 1 |</p>
+<p>| c17 | ✓ | ok | 1 |</p>
 <p>| c18 | ✓ | ok | 1 |</p>
 <p>| c19 | ✓ | ok | 1 |</p>
 <p>| c20 | ✓ | ok | 1 |</p></div></details><details><summary>评测结果（hold-out） <span class="note">notes/w2/day12_runs_holdout.md</span></summary><div class="body"><h3>评测结果（hold-out）</h3>
