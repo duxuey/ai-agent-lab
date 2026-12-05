@@ -18,6 +18,106 @@ OUT = ROOT / "dashboard.html"
 START = date(2026, 11, 23)
 TOTAL = 84
 
+SHORT_LABELS = {
+    1: "token 与分词",
+    2: "注意力",
+    3: "采样参数",
+    4: "Chat API",
+    5: "提示词结构",
+    6: "结构化输出",
+    7: "W1 复盘",
+    8: "上下文分配",
+    9: "CoT 与投票",
+    10: "注入攻防",
+    11: "评测入门",
+    12: "模板工程",
+    13: "工作流",
+    14: "W2 复盘",
+    15: "嵌入",
+    16: "分块策略",
+    17: "向量库",
+    18: "检索评测",
+    19: "混合检索",
+    20: "最小 RAG",
+    21: "W3 复盘",
+    22: "重排",
+    23: "query 改写",
+    24: "引用与拒答",
+    25: "RAG 评测",
+    26: "消融实验",
+    27: "服务化",
+    28: "W4 复盘",
+    29: "函数调用",
+    30: "工具设计",
+    31: "工具循环",
+    32: "MCP",
+    33: "工具安全",
+    34: "文件+库助手",
+    35: "W5 复盘",
+    36: "流程 vs 智能体",
+    37: "手写 ReAct",
+    38: "计划执行",
+    39: "反思重试",
+    40: "记忆",
+    41: "研究 Agent",
+    42: "W6 复盘",
+    43: "LangGraph",
+    44: "人工中断",
+    45: "SDK 对比",
+    46: "多智能体",
+    47: "上下文隔离",
+    48: "深度调研",
+    49: "W7 复盘",
+    50: "评测难点",
+    51: "评测集",
+    52: "LLM 评审",
+    53: "轨迹追踪",
+    54: "成本延迟",
+    55: "评测报告",
+    56: "W8 复盘",
+    57: "威胁模型",
+    58: "三层护栏",
+    59: "Docker",
+    60: "隐私脱敏",
+    61: "版本发布",
+    62: "上线演示",
+    63: "W9 复盘",
+    64: "训练全景",
+    65: "LoRA 微调",
+    66: "数据工程",
+    67: "动手微调",
+    68: "推理优化",
+    69: "选型决策",
+    70: "W10 复盘",
+    71: "PRD",
+    72: "架构风险",
+    73: "主干实现",
+    74: "异常分支",
+    75: "评测迭代",
+    76: "打磨 UI",
+    77: "W11 复盘",
+    78: "部署文档",
+    79: "项目博客",
+    80: "面试 LLM",
+    81: "面试 RAG",
+    82: "系统设计",
+    83: "模拟面试",
+    84: "总复盘",
+}
+
+
+def short_label(topic: str) -> str:
+    """兜底：不切断英文单词，超长加省略号。"""
+    s = (topic or "").strip()
+    if len(s) <= 8:
+        return s
+    cut = s[:8]
+    # 如果截断点落在英文单词中间，退回到单词开头
+    if cut[-1].isascii() and cut[-1].isalnum() and len(s) > 8 and s[8].isascii():
+        while cut and cut[-1].isascii() and cut[-1].isalnum():
+            cut = cut[:-1]
+    return cut.rstrip() + "…"
+
 
 def load_days():
     ws = load_workbook(TRACKER, data_only=True)["每日打卡"]
@@ -212,12 +312,13 @@ def main():
                 cells.append('<div class="cell empty"></div>')
                 continue
             d = by_n.get(n, {})
-            topic = (d.get("topic") or "").replace("周复盘 + 全量复习", "周复盘")[:9]
+            topic = SHORT_LABELS.get(n) or short_label(d.get("topic") or "")
             score = d.get("score") if isinstance(d.get("score"), int) else 0
             cls = f"h{score}" if d.get("done") else ""
             if n == current:
                 cls += " today"
-            cells.append(f'<div class="cell {cls}" title="{esc(d.get("note"))}">'
+            tip = esc(d.get("topic") or "") + ("｜" + esc(d.get("note")) if d.get("note") else "")
+            cells.append(f'<div class="cell {cls}" title="{tip}">'
                          f'<b>第{n}天</b><span>{esc(topic)}</span></div>')
         rows.append(f'<div class="wrow"><div class="wlab">W{w}</div>{"".join(cells)}</div>')
 
