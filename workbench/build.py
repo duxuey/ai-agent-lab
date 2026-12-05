@@ -23,20 +23,20 @@ SHORT_LABELS = {
     2: "注意力怎么算",
     3: "采样参数对比",
     4: "流式多轮聊天",
-    5: "提示词 5 版对比",
-    6: "JSON 抽取与重试",
+    5: "5 版提示词",
+    6: "JSON 抽取重试",
     7: "W1 复盘",
-    8: "上下文怎么分配",
+    8: "上下文分配",
     9: "CoT 与自洽投票",
     10: "提示词注入攻防",
-    11: "建评测集与判据",
-    12: "prompt 模板化",
+    11: "建评测集",
+    12: "prompt 模板",
     13: "每日一键脚本",
     14: "W2 复盘",
     15: "向量与相似度",
     16: "分块策略实验",
     17: "向量库与过滤",
-    18: "检索指标评测",
+    18: "检索指标",
     19: "混合检索 RRF",
     20: "最小 RAG 带引用",
     21: "W3 复盘",
@@ -50,20 +50,20 @@ SHORT_LABELS = {
     29: "函数调用原理",
     30: "工具怎么设计",
     31: "多轮工具循环",
-    32: "MCP 协议与 server",
+    32: "MCP 协议实现",
     33: "工具权限与确认",
     34: "文件+数据库助手",
     35: "W5 复盘",
     36: "流程 vs 智能体",
-    37: "手写 ReAct 循环",
+    37: "手写 ReAct",
     38: "计划与执行",
     39: "反思与重试",
     40: "记忆怎么设计",
-    41: "研究 agent 实战",
+    41: "研究 agent",
     42: "W6 复盘",
-    43: "LangGraph 状态图",
+    43: "LangGraph 图",
     44: "人工中断审批",
-    45: "Agents SDK 对比",
+    45: "SDK 对比",
     46: "多智能体分工",
     47: "上下文隔离成本",
     48: "深度调研报告",
@@ -79,7 +79,7 @@ SHORT_LABELS = {
     58: "三层护栏",
     59: "Docker 部署",
     60: "PII 与脱敏",
-    61: "prompt 版本发布",
+    61: "prompt 版本",
     62: "上线演示",
     63: "W9 复盘",
     64: "训练全景",
@@ -87,7 +87,7 @@ SHORT_LABELS = {
     66: "数据构造",
     67: "动手微调",
     68: "推理优化",
-    69: "prompt/RAG/微调",
+    69: "选型：三选一",
     70: "W10 复盘",
     71: "写 PRD 定范围",
     72: "架构与风险",
@@ -98,9 +98,9 @@ SHORT_LABELS = {
     77: "W11 复盘",
     78: "部署与文档",
     79: "写项目博客",
-    80: "面试 LLM 题",
-    81: "面试 RAG 题",
-    82: "系统设计演练",
+    80: "面试 LLM",
+    81: "面试 RAG",
+    82: "系统设计",
     83: "模拟面试",
     84: "总复盘",
 }
@@ -246,10 +246,10 @@ h2{font-size:12px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;
 .weeks{display:flex;flex-direction:column;gap:6px}
 .wrow{display:grid;grid-template-columns:40px repeat(7,1fr);gap:6px;align-items:stretch}
 .wlab{color:var(--dim);font-size:11px;display:flex;align-items:center}
-.cell{border-radius:8px;padding:7px 8px;min-height:76px;background:#1b202a;
+.cell{border-radius:8px;padding:6px 7px;min-height:54px;background:#1b202a;
 border:1px solid transparent;overflow:hidden}
 .cell b{display:block;font-size:11px;color:var(--dim);font-weight:600}
-.cell span{display:block;font-size:11px;line-height:1.4;margin-top:3px;word-break:break-word}
+.cell span{display:block;font-size:11px;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell.h1{background:#173154}.cell.h2{background:#1f4373}.cell.h3{background:#2a5b96}
 .cell.h4{background:#3d78bd}.cell.h5{background:#5f9ae0;color:#0b1220}
 .cell.h5 b,.cell.h5 span{color:#0b1220}
