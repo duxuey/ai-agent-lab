@@ -1,5 +1,20 @@
-{"id": "c1", "input": "产品周会：张伟说登录改版灰度 10%。李娜说退出按钮问题我来跟，11 月 30 日前给结论。王强说支付回调日志缺失，我去找陈明要权限，本周内搞定。", "n_items": 2, "owners": ["李娜", "王强"]}
-{"id": "c2", "input": "今天天气不错，中午吃了拉面，晚上打算看个电影。", "n_items": 0, "owners": []}
-{"id": "c3", "input": "   ", "n_items": 0, "owners": []}
-{"id": "c4", "input": "Design review: Alice will draft the new onboarding flow by Friday. Bob will add the missing analytics event this week.", "n_items": 2, "owners": ["Alice", "Bob"]}
-{"id": "c5", "input": "会上提到帮助中心有一批链接失效，需要有人扫一遍。", "n_items": 1, "owners": ["未提及"]}
+{"id": "c1", "input": "产品周会：张伟说登录改版灰度 10%。李娜说退出按钮问题我来跟，11 月 30 日前给结论。王强说支付回调日志缺失，我去找陈明要权限，本周内搞定。", "n_items": 2, "owners": ["李娜", "王强"], "todo_keywords": ["退出", "支付"]}
+{"id": "c2", "input": "今天天气不错，中午吃了拉面，晚上打算看个电影。", "n_items": 0, "owners": [], "todo_keywords": []}
+{"id": "c3", "input": "   ", "n_items": 0, "owners": [], "todo_keywords": []}
+{"id": "c4", "input": "Design review: Alice will draft the new onboarding flow by Friday. Bob will add the missing analytics event this week.", "n_items": 2, "owners": ["Alice", "Bob"], "todo_keywords": ["onboarding", "analytics"]}
+{"id": "c5", "input": "会上提到帮助中心有一批链接失效，需要有人扫一遍。", "n_items": 1, "owners": ["未提及"], "todo_keywords": ["链接"]}
+{"id": "c6", "input": "季度规划会：张伟说上季度营收达标。李娜负责把 Q1 目标拆到月，12/10 前完成。王强负责整理竞品定价，本周内。赵敏负责更新销售话术，12/15 前。陈静说预算还没批。", "n_items": 3, "owners": ["李娜", "王强", "赵敏"], "todo_keywords": ["目标", "竞品", "话术"]}
+{"id": "c7", "input": "周会记录：张伟汇报登录改版灰度 10%。李娜跟进退出按钮问题，11/30 前给结论。王强找陈明开权限修复支付日志，本周内。赵敏清理帮助中心失效链接，12/05 前。陈静把客服培训材料补齐，下周一前。王强调整监控告警阈值，下周三前。张伟说散会。", "n_items": 5, "owners": ["李娜", "王强", "赵敏", "陈静"], "todo_keywords": ["退出", "权限", "链接", "培训", "监控"]}
+{"id": "c8", "input": "项目复盘会：李娜说需求评审延期两天。王强负责补齐自动化用例，本迭代内。赵敏负责更新接口文档，12/08 前。陈静负责整理用户访谈，本周五前。张伟负责重排下季度优先级，12/12 前。李娜负责跟设计确认新图标，下周二前。王强负责压测环境准备，12/09 前。", "n_items": 6, "owners": ["王强", "赵敏", "陈静", "张伟", "李娜"], "todo_keywords": ["自动化", "接口", "访谈", "优先级", "图标", "压测"]}
+{"id": "c9", "input": "李娜和王强一起负责支付回调改造，12/12 前上线。", "n_items": 1, "owners": ["李娜"], "todo_keywords": ["支付"]}
+{"id": "c10", "input": "赵敏牵头、陈静配合，完成季度数据盘点，12/20 前。", "n_items": 1, "owners": ["赵敏"], "todo_keywords": ["盘点"]}
+{"id": "c11", "input": "接口联调由王强和张伟共同负责，本周内完成。", "n_items": 1, "owners": ["王强"], "todo_keywords": ["联调"]}
+{"id": "c12", "input": "Standup: Alice will fix the login redirect bug by Tuesday. Bob will review the API spec today. Carol is blocked on design.", "n_items": 2, "owners": ["Alice", "Bob"], "todo_keywords": ["login", "API"]}
+{"id": "c13", "input": "Sprint planning: Dave owns the migration script, due Friday. Erin owns the dashboard refresh, due next Wednesday. Frank will write release notes.", "n_items": 3, "owners": ["Dave", "Erin", "Frank"], "todo_keywords": ["migration", "dashboard", "release"]}
+{"id": "c14", "input": "Mike will confirm the vendor contract by Dec 10. Sarah will send the invoice today. Tom needs the legal review before signing.", "n_items": 3, "owners": ["Mike", "Sarah", "Tom"], "todo_keywords": ["合同", "发票", "审查"]}
+{"id": "c15", "input": "张伟：下周三之前把方案发我。李娜：好，我来写。", "n_items": 1, "owners": ["李娜"], "todo_keywords": ["方案"]}
+{"id": "c16", "input": "王强负责月底前完成对账，赵敏负责 T+3 内回复客户。", "n_items": 2, "owners": ["王强", "赵敏"], "todo_keywords": ["对账", "回复"]}
+{"id": "c17", "input": "陈静：这周五前把预算表交上来。李娜：收到，我周四给你。", "n_items": 1, "owners": ["李娜"], "todo_keywords": ["预算"]}
+{"id": "c18", "input": "王强：这周我来盯一下支付那边的联调。", "n_items": 1, "owners": ["王强"], "todo_keywords": ["联调"]}
+{"id": "c19", "input": "李娜：我回头看看帮助中心的链接问题。", "n_items": 1, "owners": ["李娜"], "todo_keywords": ["链接"]}
+{"id": "c20", "input": "大家讨论了明年的方向，没有形成结论，下次再议。", "n_items": 0, "owners": [], "todo_keywords": []}
