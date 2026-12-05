@@ -19,104 +19,103 @@ START = date(2026, 11, 23)
 TOTAL = 84
 
 SHORT_LABELS = {
-    1: "token 与分词",
-    2: "注意力",
-    3: "采样参数",
-    4: "Chat API",
-    5: "提示词结构",
-    6: "结构化输出",
+    1: "数 token 与分词",
+    2: "注意力怎么算",
+    3: "采样参数对比",
+    4: "流式多轮聊天",
+    5: "提示词 5 版对比",
+    6: "JSON 抽取与重试",
     7: "W1 复盘",
-    8: "上下文分配",
-    9: "CoT 与投票",
-    10: "注入攻防",
-    11: "评测入门",
-    12: "模板工程",
-    13: "工作流",
+    8: "上下文怎么分配",
+    9: "CoT 与自洽投票",
+    10: "提示词注入攻防",
+    11: "建评测集与判据",
+    12: "prompt 模板化",
+    13: "每日一键脚本",
     14: "W2 复盘",
-    15: "嵌入",
-    16: "分块策略",
-    17: "向量库",
-    18: "检索评测",
-    19: "混合检索",
-    20: "最小 RAG",
+    15: "向量与相似度",
+    16: "分块策略实验",
+    17: "向量库与过滤",
+    18: "检索指标评测",
+    19: "混合检索 RRF",
+    20: "最小 RAG 带引用",
     21: "W3 复盘",
-    22: "重排",
+    22: "重排 rerank",
     23: "query 改写",
     24: "引用与拒答",
-    25: "RAG 评测",
-    26: "消融实验",
-    27: "服务化",
+    25: "RAG 三维评测",
+    26: "消融实验对比",
+    27: "FastAPI 服务化",
     28: "W4 复盘",
-    29: "函数调用",
-    30: "工具设计",
-    31: "工具循环",
-    32: "MCP",
-    33: "工具安全",
-    34: "文件+库助手",
+    29: "函数调用原理",
+    30: "工具怎么设计",
+    31: "多轮工具循环",
+    32: "MCP 协议与 server",
+    33: "工具权限与确认",
+    34: "文件+数据库助手",
     35: "W5 复盘",
     36: "流程 vs 智能体",
-    37: "手写 ReAct",
-    38: "计划执行",
-    39: "反思重试",
-    40: "记忆",
-    41: "研究 Agent",
+    37: "手写 ReAct 循环",
+    38: "计划与执行",
+    39: "反思与重试",
+    40: "记忆怎么设计",
+    41: "研究 agent 实战",
     42: "W6 复盘",
-    43: "LangGraph",
-    44: "人工中断",
-    45: "SDK 对比",
-    46: "多智能体",
-    47: "上下文隔离",
-    48: "深度调研",
+    43: "LangGraph 状态图",
+    44: "人工中断审批",
+    45: "Agents SDK 对比",
+    46: "多智能体分工",
+    47: "上下文隔离成本",
+    48: "深度调研报告",
     49: "W7 复盘",
-    50: "评测难点",
-    51: "评测集",
-    52: "LLM 评审",
-    53: "轨迹追踪",
-    54: "成本延迟",
+    50: "评测难在哪",
+    51: "设计评测集",
+    52: "LLM 当裁判",
+    53: "tracing 追踪",
+    54: "成本与延迟优化",
     55: "评测报告",
     56: "W8 复盘",
-    57: "威胁模型",
+    57: "威胁模型与红队",
     58: "三层护栏",
-    59: "Docker",
-    60: "隐私脱敏",
-    61: "版本发布",
+    59: "Docker 部署",
+    60: "PII 与脱敏",
+    61: "prompt 版本发布",
     62: "上线演示",
     63: "W9 复盘",
     64: "训练全景",
-    65: "LoRA 微调",
-    66: "数据工程",
+    65: "LoRA 与显存",
+    66: "数据构造",
     67: "动手微调",
     68: "推理优化",
-    69: "选型决策",
+    69: "prompt/RAG/微调",
     70: "W10 复盘",
-    71: "PRD",
-    72: "架构风险",
-    73: "主干实现",
-    74: "异常分支",
+    71: "写 PRD 定范围",
+    72: "架构与风险",
+    73: "实现主干",
+    74: "异常与边界",
     75: "评测迭代",
-    76: "打磨 UI",
+    76: "打磨界面",
     77: "W11 复盘",
-    78: "部署文档",
-    79: "项目博客",
-    80: "面试 LLM",
-    81: "面试 RAG",
-    82: "系统设计",
+    78: "部署与文档",
+    79: "写项目博客",
+    80: "面试 LLM 题",
+    81: "面试 RAG 题",
+    82: "系统设计演练",
     83: "模拟面试",
     84: "总复盘",
 }
 
 
 def short_label(topic: str) -> str:
-    """兜底：不切断英文单词，超长加省略号。"""
+    """兜底：按词边界回退，超长加省略号（新加的日期没写标签时用）。"""
     s = (topic or "").strip()
-    if len(s) <= 8:
+    if len(s) <= 10:
         return s
-    cut = s[:8]
-    # 如果截断点落在英文单词中间，退回到单词开头
-    if cut[-1].isascii() and cut[-1].isalnum() and len(s) > 8 and s[8].isascii():
+    cut = s[:10]
+    if cut[-1].isascii() and cut[-1].isalnum():
         while cut and cut[-1].isascii() and cut[-1].isalnum():
             cut = cut[:-1]
-    return cut.rstrip() + "…"
+    return cut.rstrip(" ，、/") + "…"
 
 
 def load_days():
@@ -245,12 +244,12 @@ nav label:hover{color:var(--fg)}
 .bar>i{display:block;height:100%;background:var(--accent)}
 h2{font-size:12px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}
 .weeks{display:flex;flex-direction:column;gap:6px}
-.wrow{display:grid;grid-template-columns:44px repeat(7,1fr);gap:6px;align-items:stretch}
+.wrow{display:grid;grid-template-columns:40px repeat(7,1fr);gap:6px;align-items:stretch}
 .wlab{color:var(--dim);font-size:11px;display:flex;align-items:center}
-.cell{border-radius:8px;padding:6px 7px;min-height:56px;background:#1b202a;
+.cell{border-radius:8px;padding:7px 8px;min-height:76px;background:#1b202a;
 border:1px solid transparent;overflow:hidden}
 .cell b{display:block;font-size:11px;color:var(--dim);font-weight:600}
-.cell span{display:block;font-size:11px;line-height:1.35;margin-top:2px}
+.cell span{display:block;font-size:11px;line-height:1.4;margin-top:3px;word-break:break-word}
 .cell.h1{background:#173154}.cell.h2{background:#1f4373}.cell.h3{background:#2a5b96}
 .cell.h4{background:#3d78bd}.cell.h5{background:#5f9ae0;color:#0b1220}
 .cell.h5 b,.cell.h5 span{color:#0b1220}
