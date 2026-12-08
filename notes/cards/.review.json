@@ -61,13 +61,13 @@
   },
   "2026-11-27-consistency-vs-correctness.md": {
     "created": "2026-11-27",
-    "step": 2,
-    "next": "2026-12-08"
+    "step": 3,
+    "next": "2026-12-23"
   },
   "2026-11-27-quote-pitfalls.md": {
     "created": "2026-11-27",
-    "step": 2,
-    "next": "2026-12-08"
+    "step": 3,
+    "next": "2026-12-23"
   },
   "2026-11-28-retry-with-errors.md": {
     "created": "2026-11-28",
@@ -96,8 +96,8 @@
   },
   "2026-12-01-systematic-vs-random-error.md": {
     "created": "2026-12-01",
-    "step": 0,
-    "next": "2026-12-08"
+    "step": 1,
+    "next": "2026-12-11"
   },
   "2026-12-01-vote-is-not-truth.md": {
     "created": "2026-12-01",
@@ -116,12 +116,22 @@
   },
   "2026-12-04-overfit-100.md": {
     "created": "2026-12-04",
-    "step": 1,
-    "next": "2026-12-08"
+    "step": 2,
+    "next": "2026-12-15"
   },
   "2026-12-05-who-asks-vs-who-does.md": {
     "created": "2026-12-05",
     "step": 1,
     "next": "2026-12-09"
+  },
+  "2026-12-07-semantic-vs-keyword.md": {
+    "created": "2026-12-07",
+    "step": 1,
+    "next": "2026-12-11"
+  },
+  "2026-12-07-why-hybrid-search.md": {
+    "created": "2026-12-07",
+    "step": 1,
+    "next": "2026-12-11"
   }
 }
