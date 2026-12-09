@@ -26,8 +26,8 @@
   },
   "2026-11-23-fixed-overhead.md": {
     "created": "2026-11-23",
-    "step": 1,
-    "next": "2026-12-09"
+    "step": 2,
+    "next": "2026-12-16"
   },
   "2026-11-24-attention-budget.md": {
     "created": "2026-11-24",
@@ -121,8 +121,8 @@
   },
   "2026-12-05-who-asks-vs-who-does.md": {
     "created": "2026-12-05",
-    "step": 1,
-    "next": "2026-12-09"
+    "step": 2,
+    "next": "2026-12-16"
   },
   "2026-12-07-semantic-vs-keyword.md": {
     "created": "2026-12-07",
@@ -133,5 +133,15 @@
     "created": "2026-12-07",
     "step": 1,
     "next": "2026-12-11"
+  },
+  "2026-12-08-chunk-size-tradeoff.md": {
+    "created": "2026-12-08",
+    "step": 1,
+    "next": "2026-12-12"
+  },
+  "2026-12-08-parent-child-chunking.md": {
+    "created": "2026-12-08",
+    "step": 1,
+    "next": "2026-12-12"
   }
 }
