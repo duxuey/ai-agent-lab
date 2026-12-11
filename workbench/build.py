@@ -1,6 +1,6 @@
 r"""build.py — 生成学习工作台 dashboard.html
 
-v2：菜单栏 / 带主题的 84 天格子 / 可复制的待办 / 笔记树与详情
+v3：笔记正文排版（标题/列表/表格/代码块）+ 卡片页可展开学习
 """
 
 import html as H
@@ -19,103 +19,31 @@ START = date(2026, 11, 23)
 TOTAL = 84
 
 SHORT_LABELS = {
-    1: "数 token 与分词",
-    2: "注意力怎么算",
-    3: "采样参数对比",
-    4: "流式多轮聊天",
-    5: "提示词 5 版对比",
-    6: "JSON 抽取与重试",
-    7: "W1 复盘",
-    8: "上下文怎么分配",
-    9: "CoT 与自洽投票",
-    10: "提示词注入攻防",
-    11: "建评测集与判据",
-    12: "prompt 模板化",
-    13: "每日一键脚本",
-    14: "W2 复盘",
-    15: "向量与相似度",
-    16: "分块策略实验",
-    17: "向量库与过滤",
-    18: "检索指标评测",
-    19: "混合检索 RRF",
-    20: "最小 RAG 带引用",
-    21: "W3 复盘",
-    22: "重排 rerank",
-    23: "query 改写",
-    24: "引用与拒答",
-    25: "RAG 三维评测",
-    26: "消融实验对比",
-    27: "FastAPI 服务化",
-    28: "W4 复盘",
-    29: "函数调用原理",
-    30: "工具怎么设计",
-    31: "多轮工具循环",
-    32: "MCP 协议与 server",
-    33: "工具权限与确认",
-    34: "文件+数据库助手",
-    35: "W5 复盘",
-    36: "流程 vs 智能体",
-    37: "手写 ReAct 循环",
-    38: "计划与执行",
-    39: "反思与重试",
-    40: "记忆怎么设计",
-    41: "研究 agent 实战",
-    42: "W6 复盘",
-    43: "LangGraph 状态图",
-    44: "人工中断审批",
-    45: "Agents SDK 对比",
-    46: "多智能体分工",
-    47: "上下文隔离成本",
-    48: "深度调研报告",
-    49: "W7 复盘",
-    50: "评测难在哪",
-    51: "设计评测集",
-    52: "LLM 当裁判",
-    53: "tracing 追踪",
-    54: "成本与延迟优化",
-    55: "评测报告",
-    56: "W8 复盘",
-    57: "威胁模型与红队",
-    58: "三层护栏",
-    59: "Docker 部署",
-    60: "PII 与脱敏",
-    61: "prompt 版本发布",
-    62: "上线演示",
-    63: "W9 复盘",
-    64: "训练全景",
-    65: "LoRA 与显存",
-    66: "数据构造",
-    67: "动手微调",
-    68: "推理优化",
-    69: "prompt/RAG/微调",
-    70: "W10 复盘",
-    71: "写 PRD 定范围",
-    72: "架构与风险",
-    73: "实现主干",
-    74: "异常与边界",
-    75: "评测迭代",
-    76: "打磨界面",
-    77: "W11 复盘",
-    78: "部署与文档",
-    79: "写项目博客",
-    80: "面试 LLM 题",
-    81: "面试 RAG 题",
-    82: "系统设计演练",
-    83: "模拟面试",
-    84: "总复盘",
+    1: "数 token 与分词", 2: "注意力怎么算", 3: "采样参数对比", 4: "流式多轮聊天",
+    5: "提示词 5 版对比", 6: "JSON 抽取与重试", 7: "W1 复盘",
+    8: "上下文怎么分配", 9: "CoT 与自洽投票", 10: "提示词注入攻防", 11: "建评测集与判据",
+    12: "prompt 模板化", 13: "每日一键脚本", 14: "W2 复盘",
+    15: "向量与相似度", 16: "分块策略实验", 17: "向量库与过滤", 18: "检索指标评测",
+    19: "混合检索 RRF", 20: "最小 RAG 带引用", 21: "W3 复盘",
+    22: "重排 rerank", 23: "query 改写", 24: "引用与拒答", 25: "RAG 三维评测",
+    26: "消融实验对比", 27: "FastAPI 服务化", 28: "W4 复盘",
+    29: "函数调用原理", 30: "工具怎么设计", 31: "多轮工具循环", 32: "MCP 协议与 server",
+    33: "工具权限与确认", 34: "文件+数据库助手", 35: "W5 复盘",
+    36: "流程 vs 智能体", 37: "手写 ReAct 循环", 38: "计划与执行", 39: "反思与重试",
+    40: "记忆怎么设计", 41: "研究 agent 实战", 42: "W6 复盘",
+    43: "LangGraph 状态图", 44: "人工中断审批", 45: "Agents SDK 对比", 46: "多智能体分工",
+    47: "上下文隔离成本", 48: "深度调研报告", 49: "W7 复盘",
+    50: "评测难在哪", 51: "设计评测集", 52: "LLM 当裁判", 53: "tracing 追踪",
+    54: "成本与延迟优化", 55: "评测报告", 56: "W8 复盘",
+    57: "威胁模型与红队", 58: "三层护栏", 59: "Docker 部署", 60: "PII 与脱敏",
+    61: "prompt 版本发布", 62: "上线演示", 63: "W9 复盘",
+    64: "训练全景", 65: "LoRA 与显存", 66: "数据构造", 67: "动手微调",
+    68: "推理优化", 69: "prompt/RAG/微调", 70: "W10 复盘",
+    71: "写 PRD 定范围", 72: "架构与风险", 73: "实现主干", 74: "异常与边界",
+    75: "评测迭代", 76: "打磨界面", 77: "W11 复盘",
+    78: "部署与文档", 79: "写项目博客", 80: "面试 LLM 题", 81: "面试 RAG 题",
+    82: "系统设计演练", 83: "模拟面试", 84: "总复盘",
 }
-
-
-def short_label(topic: str) -> str:
-    """兜底：按词边界回退，超长加省略号（新加的日期没写标签时用）。"""
-    s = (topic or "").strip()
-    if len(s) <= 10:
-        return s
-    cut = s[:10]
-    if cut[-1].isascii() and cut[-1].isalnum():
-        while cut and cut[-1].isascii() and cut[-1].isalnum():
-            cut = cut[:-1]
-    return cut.rstrip(" ，、/") + "…"
 
 
 def load_days():
@@ -145,93 +73,155 @@ def load_projects():
     out = []
     for r in range(2, ws.max_row + 1):
         name = ws.cell(row=r, column=2).value
-        if not name:
-            continue
-        out.append((name, ws.cell(row=r, column=3).value or "",
-                    ws.cell(row=r, column=4).value or "未开始",
-                    ws.cell(row=r, column=5).value or ""))
+        if name:
+            out.append((name, ws.cell(row=r, column=3).value or "",
+                        ws.cell(row=r, column=4).value or "未开始",
+                        ws.cell(row=r, column=5).value or ""))
     return out
 
 
 def load_cards():
     p = CARDS / ".review.json"
     state = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    files = sorted(x.name for x in CARDS.glob("*.md"))
+    files = sorted(CARDS.glob("*.md"))
     today = date.today()
-    due, allp = [], []
-    for name in files:
-        it = state.get(name)
-        nxt = it.get("next") if it else None
-        late = (today - date.fromisoformat(nxt)).days if nxt else 0
-        allp.append((name, nxt or "未登记", late if nxt else None))
-        if not it or (nxt and date.fromisoformat(nxt) <= today):
-            due.append((name, max(late, 0)))
-    return len(files), due, allp
+    items = []
+    for f in files:
+        it = state.get(f.name, {})
+        nxt = it.get("next")
+        late = (today - date.fromisoformat(nxt)).days if nxt else None
+        items.append({"name": f.name, "path": f, "next": nxt, "late": late,
+                      "step": it.get("step", 0)})
+    due = [c for c in items if c["late"] is not None and c["late"] >= 0]
+    other = [c for c in items if c not in due]
+    return items, due, other
+
+
+# ---------------- markdown 渲染 ----------------
+
+def inline(s: str) -> str:
+    s = H.escape(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    return s
 
 
 def md2html(text: str) -> str:
-    out, in_code, buf = [], False, []
-    for line in text.splitlines():
-        if line.strip().startswith("```"):
-            if in_code:
-                out.append("<pre>" + H.escape("\n".join(buf)) + "</pre>")
-                buf, in_code = [], False
-            else:
-                in_code = True
-            continue
-        if in_code:
-            buf.append(line)
-            continue
+    out, i, lines = [], 0, text.splitlines()
+    n = len(lines)
+    while i < n:
+        line = lines[i]
         s = line.strip()
-        if not s:
+
+        if s.startswith("```"):
+            i += 1
+            buf = []
+            while i < n and not lines[i].strip().startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            i += 1
+            out.append("<pre><code>" + H.escape("\n".join(buf)) + "</code></pre>")
             continue
-        if s.startswith("#"):
-            lvl = min(len(s) - len(s.lstrip("#")), 4)
-            out.append(f"<h{lvl+2}>{H.escape(s.lstrip('#').strip())}</h{lvl+2}>")
-        elif s.startswith(("- ", "* ")):
-            out.append(f"<li>{H.escape(s[2:])}</li>")
-        else:
-            out.append(f"<p>{H.escape(s)}</p>")
-    if in_code:
-        out.append("<pre>" + H.escape("\n".join(buf)) + "</pre>")
-    txt = "\n".join(out)
-    txt = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", txt)
-    return txt
+
+        if not s:
+            i += 1
+            continue
+
+        m = re.match(r"^(#{1,4})\s+(.*)$", s)
+        if m:
+            lvl = min(len(m.group(1)) + 1, 5)
+            out.append(f"<h{lvl}>{inline(m.group(2))}</h{lvl}>")
+            i += 1
+            continue
+
+        if s.startswith(">"):
+            buf = []
+            while i < n and lines[i].strip().startswith(">"):
+                buf.append(lines[i].strip().lstrip(">").strip())
+                i += 1
+            out.append("<blockquote>" + inline(" ".join(buf)) + "</blockquote>")
+            continue
+
+        if s.startswith("|") and i + 1 < n and set(lines[i + 1].strip()) <= set("|-: "):
+            rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                i += 1
+            head, body = rows[0], rows[2:]
+            t = ["<table><thead><tr>"] + [f"<th>{inline(c)}</th>" for c in head] + ["</tr></thead><tbody>"]
+            for r in body:
+                t.append("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>")
+            t.append("</tbody></table>")
+            out.append("".join(t))
+            continue
+
+        if re.match(r"^(\-|\*)\s+", s):
+            items = []
+            while i < n and re.match(r"^(\-|\*)\s+", lines[i].strip()):
+                items.append(lines[i].strip()[2:])
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
+            continue
+
+        if re.match(r"^\d+[.、]\s+", s):
+            items = []
+            while i < n and re.match(r"^\d+[.、]\s+", lines[i].strip()):
+                items.append(re.sub(r"^\d+[.、]\s+", "", lines[i].strip()))
+                i += 1
+            out.append("<ol>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ol>")
+            continue
+
+        if s in ("---", "***"):
+            out.append("<hr>")
+            i += 1
+            continue
+
+        buf = []
+        while i < n and lines[i].strip() and not re.match(r"^(#{1,4}\s|\||>|\- |\* |\d+[.、]\s|```|---)", lines[i].strip()):
+            buf.append(lines[i].strip())
+            i += 1
+        out.append("<p>" + inline(" ".join(buf)) + "</p>")
+    return "\n".join(out)
+
+
+def card_parts(path: Path):
+    """拆出标题、问题、正文 html"""
+    text = path.read_text(encoding="utf-8")
+    title = path.stem
+    for line in text.splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+            break
+    m = re.search(r"\*\*Q[：:]\*\*\s*(.+?)(?:\n\n|\*\*A)", text, re.S)
+    q = m.group(1).strip().replace("\n", " ") if m else ""
+    return title, q, md2html(text)
 
 
 def load_notes():
-    """按 notes/wN 分组"""
     groups = {}
     for p in sorted(ROOT.glob("notes/w*/*.md")):
-        wk = p.parent.name
-        title = ""
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if line.startswith("# "):
-                title = line[2:].strip()
-                break
-        groups.setdefault(wk, []).append((p.relative_to(ROOT).as_posix(), title or p.stem))
-    return dict(sorted(groups.items(), key=lambda kv: int(re.sub(r"\D", "", kv[0]) or 0)))
+        groups.setdefault(p.parent.name, []).append(p)
+    key = lambda kv: int(re.sub(r"\D", "", kv[0]) or 0)
+    return dict(sorted(groups.items(), key=key))
 
 
 CSS = """
-:root{--bg:#0e1014;--panel:#161920;--line:#252a34;--fg:#e7e9ef;--dim:#98a1b0;
---accent:#6ea8fe;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+:root{--bg:#0e1014;--panel:#161920;--panel2:#12151b;--line:#252a34;--fg:#e7e9ef;
+--dim:#98a1b0;--accent:#6ea8fe;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);
-font:14px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+font:14px/1.75 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
 a{color:var(--accent);text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:26px 20px 70px}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 80px}
 h1{font-size:19px;margin:0 0 2px}
-.sub{color:var(--dim);font-size:12px;margin-bottom:18px}
+.sub{color:var(--dim);font-size:12px;margin-bottom:16px}
 input.tab{display:none}
-nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;
+nav{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:22px;
 position:sticky;top:0;background:var(--bg);padding-top:6px;z-index:5}
-nav label{padding:9px 16px;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent;
-font-size:13px}
+nav label{padding:9px 15px;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent;font-size:13px}
 nav label:hover{color:var(--fg)}
-#t1:checked~nav label[for=t1],#t2:checked~nav label[for=t2],
-#t3:checked~nav label[for=t3],#t4:checked~nav label[for=t4],
-#t5:checked~nav label[for=t5]{color:var(--fg);border-color:var(--accent)}
+#t1:checked~nav label[for=t1],#t2:checked~nav label[for=t2],#t3:checked~nav label[for=t3],
+#t4:checked~nav label[for=t4],#t5:checked~nav label[for=t5]{color:var(--fg);border-color:var(--accent)}
 .panels>section{display:none}
 #t1:checked~.panels>#p1,#t2:checked~.panels>#p2,#t3:checked~.panels>#p3,
 #t4:checked~.panels>#p4,#t5:checked~.panels>#p5{display:block}
@@ -244,42 +234,70 @@ nav label:hover{color:var(--fg)}
 .bar>i{display:block;height:100%;background:var(--accent)}
 h2{font-size:12px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}
 .weeks{display:flex;flex-direction:column;gap:6px}
-.wrow{display:grid;grid-template-columns:40px repeat(7,1fr);gap:6px;align-items:stretch}
+.wrow{display:grid;grid-template-columns:40px repeat(7,1fr);gap:6px}
 .wlab{color:var(--dim);font-size:11px;display:flex;align-items:center}
-.cell{border-radius:8px;padding:6px 7px;min-height:54px;background:#1b202a;
-border:1px solid transparent;overflow:hidden}
+.cell{border-radius:8px;padding:6px 7px;min-height:74px;background:#1b202a;overflow:hidden}
 .cell b{display:block;font-size:11px;color:var(--dim);font-weight:600}
-.cell span{display:block;font-size:11px;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell span{display:block;font-size:11px;line-height:1.4;margin-top:2px}
 .cell.h1{background:#173154}.cell.h2{background:#1f4373}.cell.h3{background:#2a5b96}
 .cell.h4{background:#3d78bd}.cell.h5{background:#5f9ae0;color:#0b1220}
 .cell.h5 b,.cell.h5 span{color:#0b1220}
-.cell.today{border-color:var(--accent)}
+.cell.today{outline:2px solid var(--accent)}
 .cell.empty{background:#12161d;border:1px dashed #232833}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;
-padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
 .row:last-child{border:0}
 .tag{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
 .btn{border:1px solid var(--line);background:#1d2330;color:var(--fg);border-radius:7px;
 padding:4px 10px;font-size:12px;cursor:pointer}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .done{color:var(--ok)}.todo{color:var(--dim)}.late{color:var(--bad)}
-details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel)}
-summary{cursor:pointer;padding:10px 14px;font-size:13px}
-summary::marker{color:var(--dim)}
-details .body{padding:2px 16px 14px;border-top:1px solid var(--line)}
-details h2,details h3,details h4{margin:12px 0 6px;font-size:13px;color:var(--fg);
-letter-spacing:0;text-transform:none}
-details pre{background:#0d1117;border:1px solid var(--line);border-radius:8px;
-padding:10px;overflow:auto;font-size:12px}
-details li{margin-left:18px}
-.wk{color:var(--dim);font-size:12px;margin:16px 0 8px}
+
+/* 笔记正文 */
+.wk{color:var(--dim);font-size:12px;margin:22px 0 10px;letter-spacing:.05em}
+details.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+details.note>summary{cursor:pointer;padding:13px 18px;font-size:14px;font-weight:600;list-style:none}
+details.note>summary::-webkit-details-marker{display:none}
+details.note>summary::before{content:"▸ ";color:var(--dim)}
+details.note[open]>summary::before{content:"▾ "}
+details.note>summary:hover{background:var(--panel2)}
+details.note .body{padding:4px 22px 20px;border-top:1px solid var(--line)}
+.md{font-size:13.5px;line-height:1.85;color:#cdd3de}
+.md h2{font-size:15px;color:var(--fg);letter-spacing:0;text-transform:none;
+margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.md h3{font-size:13.5px;color:var(--accent);letter-spacing:0;text-transform:none;margin:18px 0 8px}
+.md h4,.md h5{font-size:13px;color:var(--fg);margin:14px 0 6px}
+.md p{margin:9px 0}
+.md ul,.md ol{margin:8px 0;padding-left:22px}
+.md li{margin:5px 0}
+.md strong{color:#fff}
+.md code{background:#0b0e13;border:1px solid var(--line);border-radius:4px;
+padding:1px 5px;font-size:12px;color:#e6c07b}
+.md pre{background:#0a0d12;border:1px solid var(--line);border-radius:10px;
+padding:12px 14px;overflow:auto;margin:12px 0}
+.md pre code{background:none;border:0;padding:0;color:#c9d1d9;font-size:12px;line-height:1.6}
+.md blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--accent);
+background:#141a24;border-radius:0 8px 8px 0;color:#c3cbd8}
+.md table{border-collapse:collapse;width:100%;margin:12px 0;font-size:12.5px}
+.md th{background:#1c222c;color:var(--fg);text-align:left;padding:8px 10px;border:1px solid var(--line)}
+.md td{padding:7px 10px;border:1px solid var(--line)}
+.md tr:nth-child(even) td{background:#141820}
+.md hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+/* 卡片 */
+.carditem{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.carditem>summary{cursor:pointer;padding:13px 18px;list-style:none}
+.carditem>summary::-webkit-details-marker{display:none}
+.carditem>summary:hover{background:var(--panel2)}
+.cq{font-size:13.5px;font-weight:600;color:#dfe5ef;line-height:1.6}
+.cmeta{margin-top:6px;font-size:11px;color:var(--dim);display:flex;gap:10px;align-items:center}
+.carditem .body{padding:6px 22px 18px;border-top:1px solid var(--line)}
 """
 
 JS = """
 function cp(t){navigator.clipboard.writeText(t).then(function(){
-  var b=document.getElementById('tip');b.textContent='已复制：'+t;b.style.opacity=1;
-  setTimeout(function(){b.style.opacity=0},1800);
-});}
+  var b=document.getElementById('tip');if(b){b.textContent='已复制：'+t;b.style.opacity=1;
+  setTimeout(function(){b.style.opacity=0},1800);}});}
 """
 
 
@@ -297,11 +315,12 @@ def main():
     current = min(max((today - START).days + 1, 1), TOTAL)
     pct = len(done) / TOTAL * 100
 
-    card_total, due, allp = load_cards()
+    cards, due, other = load_cards()
     projects = load_projects()
     notes = load_notes()
-
     by_n = {d["n"]: d for d in days}
+
+    # 热力图
     rows = []
     for w in range(1, 13):
         cells = []
@@ -311,45 +330,63 @@ def main():
                 cells.append('<div class="cell empty"></div>')
                 continue
             d = by_n.get(n, {})
-            topic = SHORT_LABELS.get(n) or short_label(d.get("topic") or "")
+            label = SHORT_LABELS.get(n, "")
             score = d.get("score") if isinstance(d.get("score"), int) else 0
             cls = f"h{score}" if d.get("done") else ""
             if n == current:
                 cls += " today"
-            tip = esc(d.get("topic") or "") + ("｜" + esc(d.get("note")) if d.get("note") else "")
-            cells.append(f'<div class="cell {cls}" title="{tip}">'
-                         f'<b>第{n}天</b><span>{esc(topic)}</span></div>')
+            tip = esc(d.get("topic")) + ("｜" + esc(d.get("note")) if d.get("note") else "")
+            cells.append(f'<div class="cell {cls}" title="{tip}"><b>第{n}天</b><span>{esc(label)}</span></div>')
         rows.append(f'<div class="wrow"><div class="wlab">W{w}</div>{"".join(cells)}</div>')
 
+    # 待办
     due_rows = "".join(
-        f'<div class="row"><span>{esc(n[:-3])}</span><span class="tag '
-        f'{("late" if late else "")}">{"逾期" + str(late) + "天" if late else "今天"}</span>'
-        f'<button class="btn" onclick="cp(\'review_due.py --done {esc(n[:-3])}\')">完成</button></div>'
-        for n, late in due
+        f'<div class="row"><span>{esc(c["name"][:-3])}</span>'
+        f'<span class="tag {("late" if c["late"] else "")}">'
+        f'{"逾期" + str(c["late"]) + "天" if c["late"] else "今天"}</span>'
+        f'<button class="btn" onclick="cp(\'review_due.py --done {esc(c["name"][:-3])}\')">完成</button></div>'
+        for c in due
     ) or '<div class="row note">今天没有到期卡片 🎉</div>'
-    all_names = " ".join(n[:-3] for n, _ in due)
+    due_cmd = " ".join(c["name"][:-3] for c in due)
 
+    # 项目
     proj_rows = "".join(
-        f'<div class="row"><span>{esc(n)}<br><span class="note">{esc(crit)[:46]}</span></span>'
+        f'<div class="row"><span>{esc(n)}<br><span class="note">{esc(crit)[:52]}</span></span>'
         f'<span class="{"done" if s == "完成" else "todo"}">{esc(s)}</span></div>'
         for n, wk, s, crit in projects
     ) or '<div class="row note">暂无项目</div>'
 
+    # 笔记树
     note_html = []
-    for wk, items in notes.items():
-        note_html.append(f'<div class="wk">{esc(wk.upper())} · {len(items)} 篇</div>')
-        for path, title in items:
-            body = md2html((ROOT / path).read_text(encoding="utf-8"))
+    for wk, files in notes.items():
+        note_html.append(f'<div class="wk">{esc(wk.upper())} · {len(files)} 篇</div>')
+        for f in files:
+            text = f.read_text(encoding="utf-8")
+            title = f.stem
+            for line in text.splitlines():
+                if line.startswith("# "):
+                    title = line[2:].strip()
+                    break
             note_html.append(
-                f'<details><summary>{esc(title)} <span class="note">{esc(path)}</span></summary>'
-                f'<div class="body">{body}</div></details>')
+                f'<details class="note" open><summary>{esc(title)}</summary>'
+                f'<div class="body md">{md2html(text)}</div></details>'
+            )
 
-    card_rows = "".join(
-        f'<div class="row"><span>{esc(n[:-3])}</span><span class="tag '
-        f'{("late" if late and late > 0 else "todo")}">'
-        f'{("未登记" if late is None else ("逾期" + str(late) + "天" if late > 0 else "今天到期"))}</span></div>'
-        for n, nxt, late in allp
-    ) or '<div class="row note">暂无卡片</div>'
+    # 卡片页
+    def card_block(c):
+        title, q, body = card_parts(c["path"])
+        badge = "逾期" + str(c["late"]) + "天" if c["late"] else "今天"
+        cls = "late" if c["late"] else "tag"
+        return (
+            f'<details class="carditem"><summary>'
+            f'<div class="cq">{esc(q or title)}</div>'
+            f'<div class="cmeta"><span class="{cls}">{badge}</span>'
+            f'<span>第 {c["step"] + 1}/5 次</span><span>{esc(c["name"][:-3])}</span></div>'
+            f'</summary><div class="body md">{body}</div></details>'
+        )
+
+    due_cards = "".join(card_block(c) for c in due) or '<div class="row note">今天没有到期卡片</div>'
+    other_cards = "".join(card_block(c) for c in sorted(other, key=lambda x: x["name"]))
 
     last = done[-1] if done else {}
     html = f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
@@ -377,32 +414,40 @@ def main():
       <div class="bar"><i style="width:{pct:.0f}%"></i></div></div>
     <div class="card"><div class="k">累计投入</div><div class="v">{minutes / 60:.1f}<span class="note"> 小时</span></div>
       <div class="note">日均 {minutes / max(len(done), 1):.0f} 分钟</div></div>
-    <div class="card"><div class="k">复习卡</div><div class="v">{card_total}</div>
+    <div class="card"><div class="k">复习卡</div><div class="v">{len(cards)}</div>
       <div class="note">到期 {len(due)} · 平均自评 {avg:.1f}</div></div>
   </div>
   <h2>84 天</h2>
-  <div class="weeks">{''.join(rows)}</div>
+  <div class="weeks">{"".join(rows)}</div>
 </section>
 
 <section id="p2">
   <div class="grid">
     <div class="card"><div class="k">今日主题</div>
-      <div class="v" style="font-size:16px">{esc(by_n.get(current, {}).get('topic', '—'))}</div>
+      <div class="v" style="font-size:16px">{esc(by_n.get(current, {}).get("topic", "—"))}</div>
       <div class="note">第 {current} 天</div></div>
     <div class="card"><div class="k">明日一件事</div>
-      <div class="v" style="font-size:15px">{esc(last.get('tomorrow', '—'))}</div></div>
+      <div class="v" style="font-size:15px">{esc(last.get("tomorrow", "—"))}</div></div>
   </div>
   <h2>今天该复习（{len(due)}）</h2>
   <div class="card">{due_rows}
-    <div style="margin-top:12px"><button class="btn" onclick="cp('review_due.py --done {all_names}')">复制全部完成命令</button>
-    <span id="tip" class="note" style="opacity:0;margin-left:8px"></span></div>
+    <div style="margin-top:12px">
+      <button class="btn" onclick="cp('review_due.py --done {due_cmd}')">复制全部完成命令</button>
+      <span id="tip" class="note" style="opacity:0;margin-left:8px"></span>
+    </div>
   </div>
-  <p class="note">静态页面不能直接改数据。点「完成」会复制命令，粘到终端回车即可。</p>
+  <p class="note">静态页面不能改数据：点「完成」会复制命令，粘到终端回车即可。</p>
 </section>
 
-<section id="p3">{''.join(note_html)}</section>
+<section id="p3">{"".join(note_html)}</section>
 
-<section id="p4"><div class="card">{card_rows}</div></section>
+<section id="p4">
+  <h2>今天该复习（{len(due)}）</h2>
+  {due_cards}
+  <h2 style="margin-top:24px">全部卡片（{len(other)}）</h2>
+  {other_cards}
+  <p class="note">点开卡片看答案；先自己回答，再展开核对。</p>
+</section>
 
 <section id="p5"><div class="card">{proj_rows}</div></section>
 </div>
@@ -412,7 +457,8 @@ def main():
 
     OUT.write_text(html, encoding="utf-8")
     print(f"ok: {OUT} ({len(html)} 字节)")
-    print(f"打卡 {len(done)}/{TOTAL} · {minutes} 分钟 · 卡片 {card_total} · 到期 {len(due)} · 笔记 {sum(len(v) for v in notes.values())} 篇")
+    print(f"打卡 {len(done)}/{TOTAL} · 笔记 {sum(len(v) for v in notes.values())} 篇 · "
+          f"卡片 {len(cards)}（到期 {len(due)}）")
 
 
 if __name__ == "__main__":
