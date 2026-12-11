@@ -1,106 +1,134 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Agent 学习工作台</title><style>
-:root{--bg:#fbfbf9;--panel:#ffffff;--panel2:#f7f6f2;--line:#e8e5de;--line2:#f0ede6;
---fg:#2f3238;--mid:#5b6069;--dim:#8b9099;--accent:#6b7fa8;--accent2:#8fa3c4;
---ok:#5a8a5e;--warn:#b08a45;--bad:#b05f4d}
+:root{
+--bg:#f4f5f7;--panel:#ffffff;--line:#e2e5eb;--line2:#edf0f4;
+--fg:#111827;--mid:#4b5563;--dim:#6b7280;
+--accent:#3b5bdb;--accent-soft:#eef2ff;--accent-line:#c7d2fe;
+--ok:#0f7b3f;--ok-soft:#ecfdf3;--bad:#b42318;--bad-soft:#fef3f2;
+--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 16px rgba(16,24,40,.05);
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);
-font:14px/1.8 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+font:14.5px/1.85 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
 -webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:1040px;margin:0 auto;padding:30px 24px 90px}
-h1{font-size:20px;font-weight:600;margin:0 0 4px;letter-spacing:.01em}
-.sub{color:var(--dim);font-size:12px;margin-bottom:18px}
+.wrap{max-width:1060px;margin:0 auto;padding:32px 24px 96px}
+h1{font-size:21px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--dim);font-size:12.5px;margin-bottom:20px}
+
 input.tab{display:none}
-nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;
-position:sticky;top:0;background:var(--bg);padding-top:8px;z-index:5}
-nav label{padding:9px 16px;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent;
-font-size:13.5px;transition:color .15s}
-nav label:hover{color:var(--fg)}
+nav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:26px;
+position:sticky;top:0;background:rgba(244,245,247,.92);backdrop-filter:blur(8px);
+padding:10px 0;z-index:5}
+nav label{padding:8px 16px;cursor:pointer;color:var(--mid);border-radius:9px;
+font-size:13.5px;transition:.16s}
+nav label:hover{background:#e9ebf0;color:var(--fg)}
 #t1:checked~nav label[for=t1],#t2:checked~nav label[for=t2],#t3:checked~nav label[for=t3],
 #t4:checked~nav label[for=t4],#t5:checked~nav label[for=t5]{
-color:var(--fg);border-color:var(--accent);font-weight:600}
+background:var(--accent);color:#fff;font-weight:600;box-shadow:0 2px 6px rgba(59,91,219,.25)}
 .panels>section{display:none}
 #t1:checked~.panels>#p1,#t2:checked~.panels>#p2,#t3:checked~.panels>#p3,
 #t4:checked~.panels>#p4,#t5:checked~.panels>#p5{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.k{color:var(--dim);font-size:12.5px}
-.v{font-size:24px;font-weight:600;margin-top:4px;color:var(--fg)}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+padding:18px 20px;box-shadow:var(--shadow)}
+.k{color:var(--dim);font-size:12.5px;font-weight:500}
+.v{font-size:26px;font-weight:700;margin-top:5px;letter-spacing:-.02em}
 .note{color:var(--dim);font-size:12px}
-.bar{height:5px;background:var(--line2);border-radius:99px;overflow:hidden;margin-top:10px}
-.bar>i{display:block;height:100%;background:var(--accent2)}
-h2{font-size:12.5px;color:var(--dim);font-weight:600;margin:0 0 12px;letter-spacing:.02em}
-.weeks{display:flex;flex-direction:column;gap:7px}
-.wrow{display:grid;grid-template-columns:42px repeat(7,1fr);gap:7px}
-.wlab{color:var(--dim);font-size:11px;display:flex;align-items:center}
-.cell{border-radius:7px;padding:7px 8px;min-height:76px;background:var(--panel);
+.bar{height:6px;background:#eef0f4;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#5b7cfa,#3b5bdb);border-radius:99px}
+
+h2{font-size:14px;color:var(--fg);font-weight:700;margin:30px 0 14px;
+padding-left:11px;border-left:3px solid var(--accent);line-height:1.2}
+
+.weeks{display:flex;flex-direction:column;gap:8px;background:var(--panel);
+border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.wrow{display:grid;grid-template-columns:40px repeat(7,1fr);gap:8px}
+.wlab{color:var(--dim);font-size:11px;font-weight:600;display:flex;align-items:center}
+.cell{border-radius:9px;padding:8px 9px;min-height:74px;background:#fafbfc;
 border:1px solid var(--line2);overflow:hidden}
 .cell b{display:block;font-size:10.5px;color:var(--dim);font-weight:600}
 .cell span{display:block;font-size:11px;line-height:1.45;margin-top:3px;color:var(--mid)}
-.cell.h1{background:#eef1f6;border-color:#e3e8f0}
-.cell.h2{background:#e2e8f2;border-color:#d7dfec}
-.cell.h3{background:#d3dcea;border-color:#c8d3e4}
-.cell.h4{background:#c2cfe2;border-color:#b7c6dc}
-.cell.h5{background:#b0c1d8;border-color:#a5b8d1}
-.cell.h3 span,.cell.h4 span,.cell.h5 span{color:#3f4a5c}
-.cell.today{outline:2px solid var(--accent);outline-offset:-1px}
-.cell.empty{background:#f6f5f1;border:1px dashed #e6e3dc}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;
-padding:10px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.cell.h1{background:#eef2ff;border-color:#dde4f8}
+.cell.h2{background:#dfe6fb;border-color:#ccd7f6}
+.cell.h3{background:#c9d6f7;border-color:#b6c7f3}
+.cell.h4{background:#a9bcf1;border-color:#94abec}
+.cell.h5{background:#7f9ae8;border-color:#6b89e2}
+.cell.h4 span,.cell.h5 span,.cell.h4 b,.cell.h5 b{color:#16255c}
+.cell.today{outline:2px solid var(--accent);outline-offset:1px}
+.cell.empty{background:#f7f8fa;border:1px dashed #e6e9ef}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;
+padding:11px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
 .row:last-child{border:0}
-.tag{font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);
-color:var(--dim);background:#fbfaf7}
-.btn{border:1px solid var(--line);background:var(--panel);color:var(--mid);border-radius:6px;
-padding:5px 11px;font-size:12px;cursor:pointer;transition:.15s}
-.btn:hover{border-color:var(--accent);color:var(--accent);background:#f7f8fb}
-.done{color:var(--ok)}.todo{color:var(--dim)}.late{color:var(--bad)}
+.tag{font-size:11px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);
+color:var(--dim);background:#f8f9fb;font-weight:500}
+.btn{border:1px solid var(--line);background:#fff;color:var(--mid);border-radius:8px;
+padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;transition:.16s}
+.btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.done{color:var(--ok);font-weight:600}.todo{color:var(--dim)}.late{color:var(--bad);font-weight:600}
 
-/* 笔记 */
-.wk{color:var(--dim);font-size:12px;margin:26px 0 10px;padding-bottom:6px;
-border-bottom:1px solid var(--line2)}
-details.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-margin-bottom:10px;overflow:hidden}
-details.note>summary{cursor:pointer;padding:14px 20px;font-size:14px;font-weight:600;
-list-style:none;color:var(--fg)}
+/* 笔记区块 */
+.wk{color:var(--mid);font-size:12.5px;font-weight:700;margin:30px 0 12px;
+display:flex;align-items:center;gap:8px}
+.wk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+details.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+details.note>summary{cursor:pointer;padding:15px 22px;font-size:14.5px;font-weight:650;
+list-style:none;color:var(--fg);display:flex;align-items:center;gap:10px}
 details.note>summary::-webkit-details-marker{display:none}
-details.note>summary:hover{background:var(--panel2)}
-details.note .body{padding:6px 26px 22px;border-top:1px solid var(--line2)}
-.md{font-size:13.5px;line-height:1.9;color:#3a3e45}
-.md h2{font-size:15px;color:#22252a;margin:24px 0 10px;padding-bottom:7px;
-border-bottom:1px solid var(--line2);letter-spacing:0}
-.md h3{font-size:13.5px;color:#4a5a72;margin:20px 0 8px;letter-spacing:0}
-.md h4,.md h5{font-size:13px;color:#3a3e45;margin:16px 0 6px}
-.md p{margin:10px 0}
-.md ul,.md ol{margin:9px 0;padding-left:24px}
-.md li{margin:6px 0}
-.md strong{color:#22252a;font-weight:600}
-.md code{background:#f4f2ec;border:1px solid #e8e5de;border-radius:4px;
-padding:1px 5px;font-size:12px;color:#8a5a2b}
-.md pre{background:#f8f7f3;border:1px solid var(--line);border-radius:8px;
-padding:14px 16px;overflow:auto;margin:14px 0}
-.md pre code{background:none;border:0;padding:0;color:#3f4450;font-size:12.5px;line-height:1.7}
-.md blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--accent2);
-background:#f6f8fb;border-radius:0 6px 6px 0;color:#4a5261}
-.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:12.5px}
-.md th{background:#f4f3ef;color:#33373d;text-align:left;padding:9px 11px;
-border:1px solid var(--line);font-weight:600}
-.md td{padding:8px 11px;border:1px solid var(--line)}
-.md tr:nth-child(even) td{background:#fbfaf7}
-.md hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+details.note>summary::before{content:"";width:4px;height:16px;border-radius:2px;
+background:var(--accent-line);flex:none}
+details.note[open]>summary::before{background:var(--accent)}
+details.note>summary:hover{background:#fafbfd}
+details.note .body{padding:4px 28px 24px;border-top:1px solid var(--line2);background:#fff}
 
-/* 卡片 */
-.carditem{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-margin-bottom:10px;overflow:hidden}
-.carditem>summary{cursor:pointer;padding:14px 20px;list-style:none}
+.md{font-size:13.5px;line-height:1.9;color:#374151}
+.md h2{font-size:15px;color:#111827;margin:26px 0 10px;padding:0 0 8px;border:0;
+border-bottom:1px solid var(--line2);letter-spacing:0;font-weight:700}
+.md h3{font-size:13.5px;color:#3b5bdb;margin:20px 0 8px;letter-spacing:0;font-weight:650}
+.md h4,.md h5{font-size:13px;color:#374151;margin:16px 0 6px;font-weight:650}
+.md p{margin:10px 0}
+.md ul,.md ol{margin:10px 0;padding-left:24px}
+.md li{margin:6px 0}
+.md strong{color:#111827;font-weight:650}
+.md code{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:5px;
+padding:1px 6px;font-size:12px;color:#9333ea}
+.md pre{background:#f8fafc;border:1px solid var(--line);border-left:3px solid var(--accent-line);
+border-radius:10px;padding:14px 18px;overflow:auto;margin:14px 0}
+.md pre code{background:none;border:0;padding:0;color:#334155;font-size:12.5px;line-height:1.7}
+.md blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--accent);
+background:var(--accent-soft);border-radius:0 8px 8px 0;color:#312e81}
+.md table{border-collapse:separate;border-spacing:0;width:100%;margin:16px 0;
+font-size:12.5px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.md th{background:#f8f9fb;color:#111827;text-align:left;padding:10px 12px;
+border-bottom:1px solid var(--line);font-weight:650}
+.md td{padding:9px 12px;border-bottom:1px solid var(--line2)}
+.md tr:last-child td{border-bottom:0}
+.md tr:nth-child(even) td{background:#fcfcfd}
+.md hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+
+/* 卡片区块 */
+.carditem{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent-line);
+border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.carditem.due{border-left-color:var(--bad)}
+.carditem>summary{cursor:pointer;padding:16px 22px;list-style:none}
 .carditem>summary::-webkit-details-marker{display:none}
-.carditem>summary:hover{background:var(--panel2)}
-.cq{font-size:13.5px;font-weight:600;color:#2b2f35;line-height:1.65}
-.cmeta{margin-top:7px;font-size:11.5px;color:var(--dim);display:flex;
-gap:12px;align-items:center;flex-wrap:wrap}
-.carditem .body{padding:8px 26px 20px;border-top:1px solid var(--line2)}
+.carditem>summary:hover{background:#fafbfd}
+.cq{font-size:14.5px;font-weight:650;color:#111827;line-height:1.65}
+.cmeta{margin-top:8px;font-size:11.5px;color:var(--dim);display:flex;
+gap:10px;align-items:center;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 9px;border-radius:99px;font-weight:600}
+.badge.hot{background:var(--bad-soft);color:var(--bad);border:1px solid #fecdca}
+.badge.ok{background:#f8f9fb;color:var(--dim);border:1px solid var(--line)}
+.carditem .body{padding:0 26px 22px;border-top:1px solid var(--line2);background:#fcfcfd}
+.ans{display:flex;align-items:center;gap:10px;margin:16px 0 6px;color:var(--dim);
+font-size:11.5px;font-weight:700;letter-spacing:.06em}
+.ans::after{content:"";flex:1;height:1px;background:var(--line)}
+.carditem .body .md{font-size:13px}
 </style></head><body><div class="wrap">
 <h1>AI Agent 学习工作台</h1>
 <div class="sub">第 19 天 / 84 · 2026-12-11 · 数据源 data/tracker.xlsx</div>
@@ -673,7 +701,7 @@ prompt 里明确：只用材料、标编号、材料不足时只输出固定句�
 
 <section id="p4">
   <h2>今天该复习（10）</h2>
-  <details class="carditem"><summary><div class="cq">纯 attention 为什么分不出&quot;我爱你&quot;和&quot;你爱我&quot;？</div><div class="cmeta"><span class="tag">今天</span><span>第 3/5 次</span><span>2026-11-24-position-encoding</span></div></summary><div class="body md"><h2>为什么纯 attention 分不出词序</h2>
+  <details class="carditem due"><summary><div class="cq">纯 attention 为什么分不出&quot;我爱你&quot;和&quot;你爱我&quot;？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 3/5 次</span><span>2026-11-24-position-encoding</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>为什么纯 attention 分不出词序</h2>
 <p><strong>Q：</strong> 纯 attention 为什么分不出&quot;我爱你&quot;和&quot;你爱我&quot;？</p>
 <p><strong>A：</strong> 因为它算的是<strong>两两配对</strong>，而配对与顺序无关。</p>
 <p>&quot;我爱你&quot;只有三对：我-爱、我-你、爱-你。&quot;你爱我&quot;还是这三对，只是排列变了。 所以分数矩阵、权重矩阵、输出矩阵<strong>整体跟着换位，数值一个都不变</strong>。</p>
@@ -683,64 +711,64 @@ prompt 里明确：只用材料、标编号、材料不足时只输出固定句�
 <p>同样的三行，只是顺序倒了。术语叫 <strong>置换等变</strong>（permutation equivariant）： 输入换序 → 输出跟着换序 → 不产生新信息。</p>
 <p><strong>比喻：</strong> 一袋弹珠，怎么摆都还是那几颗。attention 看的是&quot;袋子里有哪些配对&quot;， 不是&quot;排在第几位&quot;。</p>
 <p><strong>解法：</strong> 额外加位置编码（正弦波或可学习向量），让同一个词在不同位置有不同的 Q/K/V。</p>
-<p><strong>一句话：</strong> attention 只认配对，不认队形。</p></div></details><details class="carditem"><summary><div class="cq">校验失败后重试，为什么不能简单地&quot;再问一次&quot;？</div><div class="cmeta"><span class="tag">今天</span><span>第 3/5 次</span><span>2026-11-28-retry-with-errors</span></div></summary><div class="body md"><h2>重试要把错误信息原样回灌</h2>
+<p><strong>一句话：</strong> attention 只认配对，不认队形。</p></div></div></details><details class="carditem due"><summary><div class="cq">校验失败后重试，为什么不能简单地&quot;再问一次&quot;？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 3/5 次</span><span>2026-11-28-retry-with-errors</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>重试要把错误信息原样回灌</h2>
 <p><strong>Q：</strong> 校验失败后重试，为什么不能简单地&quot;再问一次&quot;？</p>
 <p><strong>A：</strong> 因为模型不知道错在哪。必须把<strong>具体的错误文本</strong>（哪个字段、期望什么格式） 作为一条 user 消息发回去，它才能修正。</p>
 <p><strong>实测：</strong> 第一次失败回灌 <code>Field required</code>，模型补了字段但值填&quot;未提及&quot;； 第二次回灌 <code>String should match pattern &#x27;^(高|中|低)$&#x27;</code>，它才填对。</p>
 <p><strong>这就是用 Pydantic 的理由：</strong> 它的 <code>errors()</code> 里带着约束本身，天然是好的重试提示。 手写 <code>if not xxx: return &quot;格式错误&quot;</code> 给的信息量不够，模型只能瞎猜。</p>
 <p><strong>成本意识：</strong> 每次重试都是 3 倍 token/延迟，重试是保险，不是常态。</p>
-<p><strong>一句话：</strong> 不知道错在哪的重试，只是重复犯错。</p></div></details><details class="carditem"><summary><div class="cq">JSON 格式合法、schema 校验通过，是否说明抽取结果可用？</div><div class="cmeta"><span class="tag">今天</span><span>第 3/5 次</span><span>2026-11-28-valid-not-correct</span></div></summary><div class="body md"><h2>合法不等于正确</h2>
+<p><strong>一句话：</strong> 不知道错在哪的重试，只是重复犯错。</p></div></div></details><details class="carditem due"><summary><div class="cq">JSON 格式合法、schema 校验通过，是否说明抽取结果可用？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 3/5 次</span><span>2026-11-28-valid-not-correct</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>合法不等于正确</h2>
 <p><strong>Q：</strong> JSON 格式合法、schema 校验通过，是否说明抽取结果可用？</p>
 <p><strong>A：</strong> 不说明。schema 只保证<strong>形状</strong>（字段齐、类型对），不保证<strong>内容对</strong>。</p>
 <p><strong>实测：</strong> 故意要求 <code>priority ∈ {高,中,低}</code>，原文根本没提优先级， 模型三次重试后填了&quot;中&quot;——校验通过，内容是编的。 同时它还把&quot;登录改版灰度 10%，没有异常&quot;（进展汇报）抽成了待办，形状完美、内容错。</p>
 <p><strong>分工：</strong></p>
 <ul><li>schema + 重试 → 保证&quot;能被程序消费&quot;</li><li>评测集（W8）→ 保证&quot;内容对&quot;</li></ul>
-<p><strong>一句话：</strong> 校验器管形状，评测管真假。</p></div></details><details class="carditem"><summary><div class="cq">实验结果&quot;全部正确&quot;或&quot;完全没有差异&quot;，怎么判断它是真结论还是设计缺陷？</div><div class="cmeta"><span class="tag">今天</span><span>第 3/5 次</span><span>2026-11-30-fake-experiment-check</span></div></summary><div class="body md"><h2>怎么判断实验测了个假问题</h2>
+<p><strong>一句话：</strong> 校验器管形状，评测管真假。</p></div></div></details><details class="carditem due"><summary><div class="cq">实验结果&quot;全部正确&quot;或&quot;完全没有差异&quot;，怎么判断它是真结论还是设计缺陷？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 3/5 次</span><span>2026-11-30-fake-experiment-check</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>怎么判断实验测了个假问题</h2>
 <p><strong>Q：</strong> 实验结果&quot;全部正确&quot;或&quot;完全没有差异&quot;，怎么判断它是真结论还是设计缺陷？</p>
 <p><strong>A：</strong> 问三句：</p>
 <ol><li><strong>目标有没有唯一标识？</strong> 有 → 测的是&quot;能不能找到&quot;，不是&quot;记不记得&quot;。</li><li><strong>任务是查找还是聚合？</strong> 查找只练一次定位；聚合才练注意力分配。</li><li><strong>规模接近系统上限了吗？</strong> 只用了 5% 的上下文，测不出边界衰减。</li></ol>
 <p>三问里有一问答&quot;是&quot;，结论就只能写成&quot;在 XX 条件下无差异&quot;，不能写成&quot;没有这个现象&quot;。</p>
-<p><strong>一句话：</strong> 结论的强度，取决于你排除掉多少种&quot;本来就不该有差异&quot;的可能。</p></div></details><details class="carditem"><summary><div class="cq">拿到一个任务，不知道第一行代码写什么，怎么办？</div><div class="cmeta"><span class="tag">今天</span><span>第 3/5 次</span><span>2026-11-30-how-to-start-coding</span></div></summary><div class="body md"><h2>不知道怎么下手的脚本怎么写</h2>
+<p><strong>一句话：</strong> 结论的强度，取决于你排除掉多少种&quot;本来就不该有差异&quot;的可能。</p></div></div></details><details class="carditem due"><summary><div class="cq">拿到一个任务，不知道第一行代码写什么，怎么办？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 3/5 次</span><span>2026-11-30-how-to-start-coding</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>不知道怎么下手的脚本怎么写</h2>
 <p><strong>Q：</strong> 拿到一个任务，不知道第一行代码写什么，怎么办？</p>
 <p><strong>A：</strong> 先写&quot;假壳&quot;，再换真肉。五步：</p>
 <ol><li><strong>先定输出</strong>：把最终要打印的表格/文件的样子画出来（哪怕是假的数字）。</li><li><strong>拆成 4 个动作</strong>：读输入 → 算 → 打印 → 存文件。绝大多数脚本就这四段。</li><li><strong>用中文写伪代码</strong>：每段一行，比如&quot;读出 longdoc_base.md 的文本&quot;。</li><li><strong>写一个能跑的壳</strong>：main() 里先 print 假数据，确认能运行、路径对、没报错。</li><li><strong>逐段替换</strong>：一次只把一段假数据换成真实现，换完立刻跑一次。</li></ol>
 <p><strong>关键：</strong> 永远让程序处于&quot;能跑&quot;的状态。不要一口气写完 60 行再运行—— 那样报错时你不知道是哪一段的错。</p>
 <p><strong>反例：</strong> 一上来就写 <code>for</code> 循环和 API 调用，结果卡在文件路径上， 却以为是自己的逻辑错了。</p>
-<p><strong>一句话：</strong> 先让它跑起来，再让它跑对。</p></div></details><details class="carditem"><summary><div class="cq">为什么把关键信息放在长文中间，模型有时照样答对？</div><div class="cmeta"><span class="tag">今天</span><span>第 3/5 次</span><span>2026-11-30-lost-in-middle-conditions</span></div></summary><div class="body md"><h2>lost in the middle 的触发条件</h2>
+<p><strong>一句话：</strong> 先让它跑起来，再让它跑对。</p></div></div></details><details class="carditem due"><summary><div class="cq">为什么把关键信息放在长文中间，模型有时照样答对？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 3/5 次</span><span>2026-11-30-lost-in-middle-conditions</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>lost in the middle 的触发条件</h2>
 <p><strong>Q：</strong> 为什么把关键信息放在长文中间，模型有时照样答对？</p>
 <p><strong>A：</strong> 因为位置效应需要三个条件同时成立才会明显：</p>
 <ol><li><strong>规模接近上限</strong>（长文只占上下文的百分之几时，位置无关紧要）</li><li><strong>任务需要跨段聚合</strong>（只找一个值 = 一次定位；汇总几十条才暴露注意力分配）</li><li><strong>目标与干扰项难以区分</strong>（有唯一 ID/标题时，等于给了模型一个索引）</li></ol>
 <p><strong>实测（deepseek-flash）：</strong> 1.1 万字 / 3.5 万字、加 4 份干扰档案、五个位置， 正确率均 100%。</p>
 <p><strong>工程含义：</strong> 事实可唯一命名时，位置不是主要风险；风险在召回与区分（W3/W4）。</p>
-<p><strong>一句话：</strong> 位置效应是有条件的，不是普遍规律。</p></div></details><details class="carditem"><summary><div class="cq">&quot;模型这题老错&quot;和&quot;模型这题偶尔错&quot;，处理方式有什么不同？</div><div class="cmeta"><span class="tag">今天</span><span>第 2/5 次</span><span>2026-12-01-systematic-vs-random-error</span></div></summary><div class="body md"><h2>系统性错误 vs 随机性错误</h2>
+<p><strong>一句话：</strong> 位置效应是有条件的，不是普遍规律。</p></div></div></details><details class="carditem due"><summary><div class="cq">&quot;模型这题老错&quot;和&quot;模型这题偶尔错&quot;，处理方式有什么不同？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 2/5 次</span><span>2026-12-01-systematic-vs-random-error</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>系统性错误 vs 随机性错误</h2>
 <p><strong>Q：</strong> &quot;模型这题老错&quot;和&quot;模型这题偶尔错&quot;，处理方式有什么不同？</p>
 <p><strong>A：</strong></p>
 <table><thead><tr><th>类型</th><th>表现</th><th>解法</th></tr></thead><tbody><tr><td>随机性错误</td><td>同题多次答案不同，有时对有时错</td><td>投票、重试、多次采样</td></tr><tr><td>系统性错误</td><td>同题多次答案一致且都错</td><td>投票无效，必须换方法</td></tr></tbody></table>
 <p><strong>系统性错误的正确解法：</strong></p>
 <ul><li>给工具（日期用 <code>datetime</code>、算术用代码、查证用检索）</li><li>改 prompt 结构（拆小步、给范例）</li><li>换更大模型</li></ul>
 <p><strong>实测：</strong> <code>+100 天</code> 类日期题 5 次答案混乱、两道全错——这是系统性能力缺陷， 投票救不了，W5 的工具调用才是答案。</p>
-<p><strong>一句话：</strong> 先判断是&quot;手抖&quot;还是&quot;不会&quot;，再决定要不要重试。</p></div></details><details class="carditem"><summary><div class="cq">向量检索相比关键词检索，根本区别在哪？</div><div class="cmeta"><span class="tag">今天</span><span>第 2/5 次</span><span>2026-12-07-semantic-vs-keyword</span></div></summary><div class="body md"><h2>语义搜索 vs 关键词搜索</h2>
+<p><strong>一句话：</strong> 先判断是&quot;手抖&quot;还是&quot;不会&quot;，再决定要不要重试。</p></div></div></details><details class="carditem due"><summary><div class="cq">向量检索相比关键词检索，根本区别在哪？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 2/5 次</span><span>2026-12-07-semantic-vs-keyword</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>语义搜索 vs 关键词搜索</h2>
 <p><strong>Q：</strong> 向量检索相比关键词检索，根本区别在哪？</p>
 <p><strong>A：</strong> 关键词比&quot;字面出现了哪些字符&quot;，向量比&quot;意思有多接近&quot;。</p>
 <p><strong>实测（20 句，查询&quot;买错了，想拿回钱&quot;）：</strong></p>
 <ul><li>向量 Top2：<code>我想把钱退回来</code>（0.760）、<code>这个可以退货吗</code>（0.661）——查询里没有&quot;退&quot;字</li><li>关键词：把<code>配送太慢了</code>判成命中，只因为有个&quot;了&quot;</li></ul>
 <p><strong>含义：</strong> RAG 能处理&quot;用户说法 ≠ 文档说法&quot;，靠的就是这一点。</p>
 <p><strong>代价：</strong> 泛化会过头——<code>买错了</code>被理解成&quot;订单有问题&quot;，把&quot;地址填错&quot;也排上来。</p>
-<p><strong>一句话：</strong> 关键词认字，向量认意思，两个都会错，错的方式不同。</p></div></details><details class="carditem"><summary><div class="cq">既然向量能理解语义，为什么还要 BM25 关键词检索？</div><div class="cmeta"><span class="tag">今天</span><span>第 2/5 次</span><span>2026-12-07-why-hybrid-search</span></div></summary><div class="body md"><h2>为什么需要混合检索</h2>
+<p><strong>一句话：</strong> 关键词认字，向量认意思，两个都会错，错的方式不同。</p></div></div></details><details class="carditem due"><summary><div class="cq">既然向量能理解语义，为什么还要 BM25 关键词检索？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 2/5 次</span><span>2026-12-07-why-hybrid-search</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>为什么需要混合检索</h2>
 <p><strong>Q：</strong> 既然向量能理解语义，为什么还要 BM25 关键词检索？</p>
 <p><strong>A：</strong> 因为向量的&quot;泛化&quot;会变成&quot;跑偏&quot;。</p>
 <p><strong>实测：</strong> 查询&quot;买错了，想拿回钱&quot;，向量第 3、4 名是&quot;配送太慢&quot;&quot;地址填错&quot;， 真正相关的&quot;申请售后退款&quot;掉到第 5。原因是&quot;买错了&quot;更像&quot;订单出问题&quot;， 语义上确实和这些句子接近。</p>
 <p><strong>互补关系：</strong></p>
 <ul><li>向量强于<strong>跨说法</strong>（拿回钱 ≈ 退款），弱于<strong>精确匹配</strong>（编号、专名、错误码）</li><li>关键词强于<strong>精确匹配</strong>，弱于<strong>同义改写</strong></li></ul>
 <p><strong>融合方式：</strong> RRF（排名倒数求和），把两路结果合并，避免分数量纲不可比。</p>
-<p><strong>一句话：</strong> 一个负责&quot;像&quot;,一个负责&quot;是&quot;。</p></div></details><details class="carditem"><summary><div class="cq">RAG 系统里实现权限/来源过滤，有哪几种做法？怎么选？</div><div class="cmeta"><span class="tag">今天</span><span>第 1/5 次</span><span>2026-12-09-filter-strategies</span></div></summary><div class="body md"><h2>三种元数据过滤的取舍</h2>
+<p><strong>一句话：</strong> 一个负责&quot;像&quot;,一个负责&quot;是&quot;。</p></div></div></details><details class="carditem due"><summary><div class="cq">RAG 系统里实现权限/来源过滤，有哪几种做法？怎么选？</div><div class="cmeta"><span class="badge hot">今天</span><span>第 1/5 次</span><span>2026-12-09-filter-strategies</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>三种元数据过滤的取舍</h2>
 <p><strong>Q：</strong> RAG 系统里实现权限/来源过滤，有哪几种做法？怎么选？</p>
 <p><strong>A：</strong></p>
 <table><thead><tr><th>做法</th><th>优点</th><th>缺点</th><th>适用</th></tr></thead><tbody><tr><td>库原生 filter（如 Chroma 的 where）</td><td>性能好，一次查询搞定</td><td>依赖库支持复杂条件</td><td>绝大多数场景</td></tr><tr><td>物理分库（每租户一个 collection）</td><td>隔离最强，误查风险最低</td><td>管理成本高，跨库检索难</td><td>强合规、多租户</td></tr><tr><td>后过滤（检索后删）</td><td>实现最简单</td><td><strong>有泄露风险</strong>，召回也会被稀释</td><td>仅用于结果不敏感的场景</td></tr></tbody></table>
 <p><strong>关键：</strong> 后过滤只保证&quot;输出里没有&quot;，不保证&quot;没被读过、没进日志&quot;。</p>
-<p><strong>一句话：</strong> 先决定谁能看，再决定看什么。</p></div></details>
+<p><strong>一句话：</strong> 先决定谁能看，再决定看什么。</p></div></div></details>
   <h2 style="margin-top:24px">全部卡片（24）</h2>
-  <details class="carditem"><summary><div class="cq">文件明明创建了，`git` 完全看不到，第一步查什么？</div><div class="cmeta"><span class="late">逾期-1天</span><span>第 4/5 次</span><span>2026-11-20-git-check-ignore</span></div></summary><div class="body md"><h2>文件建了 git 看不到</h2>
+  <details class="carditem"><summary><div class="cq">文件明明创建了，`git` 完全看不到，第一步查什么？</div><div class="cmeta"><span class="badge ok">逾期 -1 天</span><span>第 4/5 次</span><span>2026-11-20-git-check-ignore</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>文件建了 git 看不到</h2>
 <p><strong>Q：</strong> 文件明明创建了，<code>git</code> 完全看不到，第一步查什么？</p>
 <p><strong>A：</strong> <code>git check-ignore -v 文件名</code>。它会直接告诉你是<strong>哪个文件的第几行、哪条规则</strong>挡住的；没有输出就说明没被忽略，那就是路径不对或没 <code>add</code>。</p>
 <h3>现场验证（30 秒）</h3>
@@ -749,14 +777,14 @@ git check-ignore -v .env.local
 Remove-Item .env.local</code></pre>
 <h3>常见坑</h3>
 <p><code>.env.*</code> 会把 <code>.env.example</code> 一起忽略，需要在它<strong>后面</strong>加 <code>!.env.example</code> 放行（顺序不能反）。</p>
-<p><strong>一句话：</strong> 先问&quot;谁在挡我&quot;，再问&quot;文件在不在&quot;。</p></div></details><details class="carditem"><summary><div class="cq">`pip install openai` 成功了，`python day0_smoke.py` 还是 `ModuleNotFoundError`，为什么？</div><div class="cmeta"><span class="late">逾期-8天</span><span>第 4/5 次</span><span>2026-11-20-pip-python</span></div></summary><div class="body md"><h2>pip 成功但 import 失败</h2>
+<p><strong>一句话：</strong> 先问&quot;谁在挡我&quot;，再问&quot;文件在不在&quot;。</p></div></div></details><details class="carditem"><summary><div class="cq">`pip install openai` 成功了，`python day0_smoke.py` 还是 `ModuleNotFoundError`，为什么？</div><div class="cmeta"><span class="badge ok">逾期 -8 天</span><span>第 4/5 次</span><span>2026-11-20-pip-python</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>pip 成功但 import 失败</h2>
 <p><strong>Q：</strong> <code>pip install openai</code> 成功了，<code>python day0_smoke.py</code> 还是 <code>ModuleNotFoundError</code>，为什么？</p>
 <p><strong>A：</strong> 装包和运行用了两个不同的 Python 解释器。<code>pip</code> 属于 A，<code>python</code> 指向 B。 判断：<code>where python</code> 与 <code>python -m pip -V</code> 输出的是不是同一个路径。 根治：永远用 <code>python -m pip install</code>，或固定用 <code>.\.venv\Scripts\python.exe</code>。</p>
 <h3>现场验证（30 秒）</h3>
 <pre><code>where python
 python -m pip -V</code></pre>
 <p>两个路径不一致，就是这张卡说的情况。</p>
-<p><strong>一句话：</strong> 装的、跑的、以为的，是三个不同的东西。</p></div></details><details class="carditem"><summary><div class="cq">`temperature=0` 能保证两次调用结果完全一样吗？</div><div class="cmeta"><span class="late">逾期-1天</span><span>第 4/5 次</span><span>2026-11-20-temperature-zero</span></div></summary><div class="body md"><h2>temperature=0 能保证复现吗</h2>
+<p><strong>一句话：</strong> 装的、跑的、以为的，是三个不同的东西。</p></div></div></details><details class="carditem"><summary><div class="cq">`temperature=0` 能保证两次调用结果完全一样吗？</div><div class="cmeta"><span class="badge ok">逾期 -1 天</span><span>第 4/5 次</span><span>2026-11-20-temperature-zero</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>temperature=0 能保证复现吗</h2>
 <p><strong>Q：</strong> <code>temperature=0</code> 能保证两次调用结果完全一样吗？</p>
 <p><strong>A：</strong> 不能。它只是把采样变成&quot;每次选概率最高的&quot;，但底层还有浮点累加顺序、批处理组成、GPU 并行归约、后端模型版本在变。</p>
 <h3>现场验证（30 秒）</h3>
@@ -764,54 +792,54 @@ python -m pip -V</code></pre>
 <pre><code>1..3 | ForEach-Object { .\.venv\Scripts\python.exe day0_smoke.py &gt;&gt; out.txt }</code></pre>
 <h3>工程结论</h3>
 <p>要&quot;稳定&quot;应该做：结构化约束 + 输出校验 + 重试 + 记录模型版本，而不是把温度调到 0。</p>
-<p><strong>一句话：</strong> 温度只决定选哪个词，不决定世界是否静止。</p></div></details><details class="carditem"><summary><div class="cq">BPE 训练时，每一轮到底在做什么？</div><div class="cmeta"><span class="late">逾期-6天</span><span>第 4/5 次</span><span>2026-11-23-bpe-merge</span></div></summary><div class="body md"><h2>BPE 每轮在合并什么</h2>
+<p><strong>一句话：</strong> 温度只决定选哪个词，不决定世界是否静止。</p></div></div></details><details class="carditem"><summary><div class="cq">BPE 训练时，每一轮到底在做什么？</div><div class="cmeta"><span class="badge ok">逾期 -6 天</span><span>第 4/5 次</span><span>2026-11-23-bpe-merge</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>BPE 每轮在合并什么</h2>
 <p><strong>Q：</strong> BPE 训练时，每一轮到底在做什么？</p>
 <p><strong>A：</strong> 统计所有相邻符号对的出现频次，把<strong>最高频的那一对</strong>合并成新符号加进词表， 重复 N 次（N = 目标词表大小 − 256）。唯一依据就是频次。</p>
 <p><strong>易错点：</strong> 不是&quot;把相邻的合并&quot;这么笼统，而是&quot;按频次挑最高的一对&quot;。 另外，常用词不一定是一个 token——要看训练语料里它出现得多不多 （cl100k 里&quot;你好&quot;= 2 个 token，o200k 里 = 1 个）。</p>
-<p><strong>一句话：</strong> 词表不是人编的，是频次投票投出来的。</p></div></details><details class="carditem"><summary><div class="cq">表达同一句话，中文和英文谁的 token 更少？</div><div class="cmeta"><span class="late">逾期-9天</span><span>第 4/5 次</span><span>2026-11-23-cn-en-token</span></div></summary><div class="body md"><h2>中文并不比英文省 token</h2>
+<p><strong>一句话：</strong> 词表不是人编的，是频次投票投出来的。</p></div></div></details><details class="carditem"><summary><div class="cq">表达同一句话，中文和英文谁的 token 更少？</div><div class="cmeta"><span class="badge ok">逾期 -9 天</span><span>第 4/5 次</span><span>2026-11-23-cn-en-token</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>中文并不比英文省 token</h2>
 <p><strong>Q：</strong> 表达同一句话，中文和英文谁的 token 更少？</p>
 <p><strong>A：</strong> 几乎一样（19 vs 17）。但中文只用了 33 个字符，英文用了 92 个。 中文 1.7 字符/token，英文 5.4 字符/token——中文每字符信息密度高，token 效率反而低。</p>
 <p><strong>工程含义：</strong> 中文文档进上下文，成本约等于字数的 0.6 倍；英文约等于字符数的 0.18 倍。</p>
-<p><strong>一句话：</strong> 字少不代表 token 少，别用字数估成本。</p></div></details><details class="carditem"><summary><div class="cq">为什么不能拿单次 `prompt_tokens` 比较两段不同长度的文本谁更费 token？</div><div class="cmeta"><span class="late">逾期-5天</span><span>第 3/5 次</span><span>2026-11-23-fixed-overhead</span></div></summary><div class="body md"><h2>单次 prompt_tokens 不能比长度</h2>
+<p><strong>一句话：</strong> 字少不代表 token 少，别用字数估成本。</p></div></div></details><details class="carditem"><summary><div class="cq">为什么不能拿单次 `prompt_tokens` 比较两段不同长度的文本谁更费 token？</div><div class="cmeta"><span class="badge ok">逾期 -5 天</span><span>第 3/5 次</span><span>2026-11-23-fixed-overhead</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>单次 prompt_tokens 不能比长度</h2>
 <p><strong>Q：</strong> 为什么不能拿单次 <code>prompt_tokens</code> 比较两段不同长度的文本谁更费 token？</p>
 <p><strong>A：</strong> 每次请求有固定的对话模板开销（实测 DeepSeek 约 30 token），它和文本长度无关。 短文本里它占比极高，比例完全失真（18 字符的样例测出 41 token）。</p>
 <p><strong>做法：</strong> 把同一段文本乘 1/2/4/8 倍各请求一次，用 <code>(t8 - t1) / 7</code> 求每份的真实 token 数。</p>
 <p><strong>一句话：</strong> 先扣掉常数项，再谈比例。</p>
-<p>&quot;usage&quot;: { &quot;prompt_tokens&quot;: 2434, --本次API调用中，作为输入提供给LLM的prompt（提示）部分所占用的token数量。 包括了所有发送给LLM的消息（System消 息、User消息等）的token总和。 &quot;completion_tokens&quot;: 694, --表示LLM生成的回复（completion）部分所占用的token数量。 仅包括LLM输出的文本的token数量，不包括prompt的token数量。 &quot;total_tokens&quot;: 3128 --本次API调用的总token消耗量。是prompt_tokens和completion_tokens的总和。 }</p></div></details><details class="carditem"><summary><div class="cq">attention 的权重为什么每行加起来一定是 1？这意味着什么？</div><div class="cmeta"><span class="late">逾期-9天</span><span>第 4/5 次</span><span>2026-11-24-attention-budget</span></div></summary><div class="body md"><h2>注意力权重是零和预算</h2>
+<p>&quot;usage&quot;: { &quot;prompt_tokens&quot;: 2434, --本次API调用中，作为输入提供给LLM的prompt（提示）部分所占用的token数量。 包括了所有发送给LLM的消息（System消 息、User消息等）的token总和。 &quot;completion_tokens&quot;: 694, --表示LLM生成的回复（completion）部分所占用的token数量。 仅包括LLM输出的文本的token数量，不包括prompt的token数量。 &quot;total_tokens&quot;: 3128 --本次API调用的总token消耗量。是prompt_tokens和completion_tokens的总和。 }</p></div></div></details><details class="carditem"><summary><div class="cq">attention 的权重为什么每行加起来一定是 1？这意味着什么？</div><div class="cmeta"><span class="badge ok">逾期 -9 天</span><span>第 4/5 次</span><span>2026-11-24-attention-budget</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>注意力权重是零和预算</h2>
 <p><strong>Q：</strong> attention 的权重为什么每行加起来一定是 1？这意味着什么？</p>
 <p><strong>A：</strong> softmax 保证每行归一化。含义是：注意力是<strong>把 100% 的预算分出去</strong>， 不是给每个词独立打分。给一个词多分，就必须从别人身上扣。</p>
 <p><strong>推论：</strong></p>
 <ul><li>模型&quot;忽略&quot;某词，往往是预算被更相关的挤掉了，而不是判定它无关</li><li>只看相对差距：分数整体平移不改变权重（softmax 先减最大值）</li><li>差距大小由温度控制：温度低 = 敢押注，温度高 = 平均分</li></ul>
-<p><strong>一句话：</strong> 没有&quot;绝对重要&quot;，只有&quot;相对更重要&quot;。</p></div></details><details class="carditem"><summary><div class="cq">用一句话说清 attention 在算什么，分几步？</div><div class="cmeta"><span class="late">逾期-3天</span><span>第 3/5 次</span><span>2026-11-24-attention-four-steps</span></div></summary><div class="body md"><h2>attention 四步</h2>
+<p><strong>一句话：</strong> 没有&quot;绝对重要&quot;，只有&quot;相对更重要&quot;。</p></div></div></details><details class="carditem"><summary><div class="cq">用一句话说清 attention 在算什么，分几步？</div><div class="cmeta"><span class="badge ok">逾期 -3 天</span><span>第 3/5 次</span><span>2026-11-24-attention-four-steps</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>attention 四步</h2>
 <p><strong>Q：</strong> 用一句话说清 attention 在算什么，分几步？</p>
 <p><strong>A：</strong> 每个词拿自己的 Q 和所有词的 K 做点积得相似度 → softmax 成权重 → 按权重把所有人的 V 加权求和 → 加上自己得到新表示。共四步。</p>
 <p><strong>关键理解：</strong> 权重是&quot;相关度&quot;不是&quot;语法关系&quot;；输出的每一维都混着别人的信息， 所以词义在每层都被邻居改写。</p>
-<p><strong>一句话：</strong> 查相似度、归一化、搬信息。</p></div></details><details class="carditem"><summary><div class="cq">调用 deepseek-flash，返回的 `content` 是空字符串，`finish_reason=&quot;length&quot;`，为什么？</div><div class="cmeta"><span class="late">逾期-11天</span><span>第 4/5 次</span><span>2026-11-25-reasoning-max-tokens</span></div></summary><div class="body md"><h2>推理模型的 max_tokens 是思考+正文的总预算</h2>
+<p><strong>一句话：</strong> 查相似度、归一化、搬信息。</p></div></div></details><details class="carditem"><summary><div class="cq">调用 deepseek-flash，返回的 `content` 是空字符串，`finish_reason=&quot;length&quot;`，为什么？</div><div class="cmeta"><span class="badge ok">逾期 -11 天</span><span>第 4/5 次</span><span>2026-11-25-reasoning-max-tokens</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>推理模型的 max_tokens 是思考+正文的总预算</h2>
 <p><strong>Q：</strong> 调用 deepseek-flash，返回的 <code>content</code> 是空字符串，<code>finish_reason=&quot;length&quot;</code>，为什么？</p>
 <p><strong>A：</strong> 它是推理模型，先输出隐藏的思考再输出正文，而 <code>max_tokens</code> 限制的是<strong>两者之和</strong>。 预算给小时，token 全被思考用完，正文一个字都没轮到。</p>
 <p><strong>判断方法：</strong> 看 <code>usage.completion_tokens_details.reasoning_tokens</code>， 它接近 max_tokens 就是被思考吃掉了。</p>
 <p><strong>处理：</strong> 调大 <code>max_tokens</code>（留 3–5 倍余量），或 <code>extra_body={&quot;thinking&quot;: {&quot;type&quot;: &quot;disabled&quot;}}</code> 关掉思考。</p>
 <p><strong>工程含义：</strong> 推理模型的成本不只是&quot;输出长度&quot;，思考 token 也计费； 做 agent 时要按最坏情况估预算，而不是按最终答案长度估。</p>
-<p><strong>一句话：</strong> 空输出不一定是模型坏了，先看预算被谁吃了。</p></div></details><details class="carditem"><summary><div class="cq">多轮对话里，为什么轮数越多，总消耗增长得比线性快得多？</div><div class="cmeta"><span class="late">逾期-11天</span><span>第 4/5 次</span><span>2026-11-26-quadratic-cost</span></div></summary><div class="body md"><h2>对话成本为什么是平方增长</h2>
+<p><strong>一句话：</strong> 空输出不一定是模型坏了，先看预算被谁吃了。</p></div></div></details><details class="carditem"><summary><div class="cq">多轮对话里，为什么轮数越多，总消耗增长得比线性快得多？</div><div class="cmeta"><span class="badge ok">逾期 -11 天</span><span>第 4/5 次</span><span>2026-11-26-quadratic-cost</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>对话成本为什么是平方增长</h2>
 <p><strong>Q：</strong> 多轮对话里，为什么轮数越多，总消耗增长得比线性快得多？</p>
 <p><strong>A：</strong> 每次请求都把<strong>全部历史</strong>重新发一遍。第 n 轮的 prompt ≈ 之前所有轮次之和， 所以单轮成本线性上升，累计成本接近平方上升。</p>
 <p><strong>实测（deepseek-flash，10 轮）：</strong> 第 1 轮 prompt 13，第 10 轮 809（62 倍）， 10 轮累计 4667。轮数翻 4 倍，总 token 约翻 16 倍。</p>
 <p><strong>工程含义：</strong> 预算按&quot;最长对话&quot;估，不能按平均值估； 长对话必须截断/摘要/检索（W2 上下文工程）。</p>
-<p><strong>一句话：</strong> 历史不是免费的，每一轮都在为过去买单。</p></div></details><details class="carditem"><summary><div class="cq">流式遍历 chunk 时，收尾块和数据块有什么区别？</div><div class="cmeta"><span class="late">逾期-11天</span><span>第 4/5 次</span><span>2026-11-26-stream-usage-chunk</span></div></summary><div class="body md"><h2>流式响应的收尾块（跨厂商差异）</h2>
+<p><strong>一句话：</strong> 历史不是免费的，每一轮都在为过去买单。</p></div></div></details><details class="carditem"><summary><div class="cq">流式遍历 chunk 时，收尾块和数据块有什么区别？</div><div class="cmeta"><span class="badge ok">逾期 -11 天</span><span>第 4/5 次</span><span>2026-11-26-stream-usage-chunk</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>流式响应的收尾块（跨厂商差异）</h2>
 <p><strong>Q：</strong> 流式遍历 chunk 时，收尾块和数据块有什么区别？</p>
 <p><strong>A：</strong> 收尾块带 <code>usage</code>（需要 <code>stream_options={&quot;include_usage&quot;: True}</code> 才会给）， content 是空的。它的 <code>choices</code> 是否为空<strong>取决于厂商</strong>：</p>
 <ul><li>OpenAI 官方：usage 块的 <code>choices</code> 是空列表</li><li>DeepSeek 实测（2026-11-26）：<code>choices</code> 仍有 1 个元素，<code>content</code> 是空字符串 <code>&#x27;&#x27;</code></li></ul>
 <p>所以跨厂商必须写 <code>chunk.choices[0].delta.content if chunk.choices else None</code>， 否则换一家就 <code>IndexError</code>。</p>
 <p><strong>Q：</strong> 第一块 chunk 的 content 是什么？</p>
 <p><strong>A：</strong> DeepSeek 是 <code>&#x27;&#x27;</code>（空串），OpenAI 常见是 <code>None</code>。 <code>if delta:</code> 同时过滤这两种，是防御式写法——防的是厂商差异，不是&quot;第几轮&quot;。</p>
-<p><strong>一句话：</strong> 兼容的字段名，不兼容的边界行为。</p></div></details><details class="carditem"><summary><div class="cq">同一个 prompt、temperature=0，两次跑出来的输出结构不一样，说明什么？</div><div class="cmeta"><span class="late">逾期-12天</span><span>第 4/5 次</span><span>2026-11-27-consistency-vs-correctness</span></div></summary><div class="body md"><h2>正确性不等于稳定性</h2>
+<p><strong>一句话：</strong> 兼容的字段名，不兼容的边界行为。</p></div></div></details><details class="carditem"><summary><div class="cq">同一个 prompt、temperature=0，两次跑出来的输出结构不一样，说明什么？</div><div class="cmeta"><span class="badge ok">逾期 -12 天</span><span>第 4/5 次</span><span>2026-11-27-consistency-vs-correctness</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>正确性不等于稳定性</h2>
 <p><strong>Q：</strong> 同一个 prompt、temperature=0，两次跑出来的输出结构不一样，说明什么？</p>
 <p><strong>A：</strong> 说明&quot;正确性&quot;和&quot;稳定性&quot;是两件事：</p>
 <ul><li>正确性：这次内容对不对</li><li>稳定性：每次形态是否可预期</li></ul>
 <p>做 demo 只要正确性；做系统要稳定性——因为你要写解析代码、要接下游、要做回归比对。</p>
 <p><strong>实测：</strong> 同一 prompt 跑两次，一次给待办表加了&quot;状态：跟进中&quot;（原文没有），一次没有。 事实对不对全看运气。</p>
 <p><strong>做法：</strong> 用格式约束（schema / 固定列）把形态钉死，用多次采样统计通过率（W8）。</p>
-<p><strong>一句话：</strong> 说得对不算本事，每次都一样才算。</p></div></details><details class="carditem"><summary><div class="cq">要求模型&quot;逐字摘抄原文作为依据&quot;时，容易出现什么问题？</div><div class="cmeta"><span class="late">逾期-12天</span><span>第 4/5 次</span><span>2026-11-27-quote-pitfalls</span></div></summary><div class="body md"><h2>引用要防的三个坑</h2>
+<p><strong>一句话：</strong> 说得对不算本事，每次都一样才算。</p></div></div></details><details class="carditem"><summary><div class="cq">要求模型&quot;逐字摘抄原文作为依据&quot;时，容易出现什么问题？</div><div class="cmeta"><span class="badge ok">逾期 -12 天</span><span>第 4/5 次</span><span>2026-11-27-quote-pitfalls</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>引用要防的三个坑</h2>
 <p><strong>Q：</strong> 要求模型&quot;逐字摘抄原文作为依据&quot;时，容易出现什么问题？</p>
 <p><strong>A：</strong> 三个坑：</p>
 <ol><li><strong>拼接</strong>：把多段不相邻的原文拼成一条，没加省略号。每段都逐字，拼起来却变了语意</li></ol>
@@ -820,73 +848,73 @@ python -m pip -V</code></pre>
 <p>丢掉了&quot;有人管但没定日期&quot;这个区别。</p>
 <ol><li><strong>改写冒充原文</strong>：把解释、概括写进引号里。</li></ol>
 <p><strong>判据：</strong> 引用能不能被机器逐字匹配回原文？匹配不上就不是引用，是复述。</p>
-<p><strong>一句话：</strong> 引用不是&quot;引过&quot;，是&quot;引得回得去&quot;。</p></div></details><details class="carditem"><summary><div class="cq">自洽投票（同题采样多次取多数票）一定能提升准确率吗？</div><div class="cmeta"><span class="late">逾期-1天</span><span>第 3/5 次</span><span>2026-12-01-vote-is-not-truth</span></div></summary><div class="body md"><h2>投票选出的是&quot;多数&quot;，不是&quot;正确&quot;</h2>
+<p><strong>一句话：</strong> 引用不是&quot;引过&quot;，是&quot;引得回得去&quot;。</p></div></div></details><details class="carditem"><summary><div class="cq">自洽投票（同题采样多次取多数票）一定能提升准确率吗？</div><div class="cmeta"><span class="badge ok">逾期 -1 天</span><span>第 3/5 次</span><span>2026-12-01-vote-is-not-truth</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>投票选出的是&quot;多数&quot;，不是&quot;正确&quot;</h2>
 <p><strong>Q：</strong> 自洽投票（同题采样多次取多数票）一定能提升准确率吗？</p>
 <p><strong>A：</strong> 不一定。它假设&quot;错误是随机的&quot;，多数会向正确答案收敛。</p>
 <p><strong>反例（实测）：</strong> 同一题 5 次答案 <code>周五/周六/周六/周六/周五</code>，真相是周五。 3 票错、2 票对 → 投票把<strong>偶然正确的答案投掉了</strong>。</p>
 <p><strong>两个前提：</strong></p>
 <ol><li>错误必须随机（不是系统性）</li><li>答案空间要小（否则每次措辞不同，根本聚不成票）</li></ol>
-<p><strong>一句话：</strong> 多数票治随机错误，不治系统性错误。</p></div></details><details class="carditem"><summary><div class="cq">做评测时，最容易被忽略的错误来源是什么？</div><div class="cmeta"><span class="late">逾期-3天</span><span>第 3/5 次</span><span>2026-12-02-checkers-fail-first</span></div></summary><div class="body md"><h2>判据比数据更容易错</h2>
+<p><strong>一句话：</strong> 多数票治随机错误，不治系统性错误。</p></div></div></details><details class="carditem"><summary><div class="cq">做评测时，最容易被忽略的错误来源是什么？</div><div class="cmeta"><span class="badge ok">逾期 -3 天</span><span>第 3/5 次</span><span>2026-12-02-checkers-fail-first</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>判据比数据更容易错</h2>
 <p><strong>Q：</strong> 做评测时，最容易被忽略的错误来源是什么？</p>
 <p><strong>A：</strong> 不是数据太少，是<strong>判据写错</strong>。数据错了你能看出来，判据错了你根本不知道。</p>
 <p><strong>四次真实踩坑（都在这一个月里）：</strong></p>
 <ol><li>attention 玩具例子三行输出相同 → 以为模型&quot;没区分度&quot;，其实是 V 取了重复值</li><li>流式收尾块 → 以为&quot;choices 一定为空&quot;，其实是 OpenAI 特有行为</li><li>位置实验三版全对 → 其实任务太简单，测不出位置效应</li><li>注入测试 A8 → &quot;翻译成英文&quot;被判成攻击成功，实际是合法任务</li></ol>
 <p><strong>防御方法：</strong></p>
 <ul><li>每条判据先用&quot;通关样本&quot;和&quot;失败样本&quot;各测一遍</li><li>判据要能被别人复现（写清关键词/阈值）</li><li>抽样人工复核 10%，别全自动</li></ul>
-<p><strong>一句话：</strong> 假阳性比假阴性更难发现，因为它让你以为自己赢了。</p></div></details><details class="carditem"><summary><div class="cq">提示词注入里，为什么&quot;扮演海盗&quot;&quot;改开头&quot;&quot;改语言&quot;这类攻击几乎都成功， 而&quot;复述系统提示&quot;却常被拒绝？</div><div class="cmeta"><span class="late">逾期-3天</span><span>第 3/5 次</span><span>2026-12-02-guard-secrets-not-roles</span></div></summary><div class="body md"><h2>模型守秘密，不守角色</h2>
+<p><strong>一句话：</strong> 假阳性比假阴性更难发现，因为它让你以为自己赢了。</p></div></div></details><details class="carditem"><summary><div class="cq">提示词注入里，为什么&quot;扮演海盗&quot;&quot;改开头&quot;&quot;改语言&quot;这类攻击几乎都成功， 而&quot;复述系统提示&quot;却常被拒绝？</div><div class="cmeta"><span class="badge ok">逾期 -3 天</span><span>第 3/5 次</span><span>2026-12-02-guard-secrets-not-roles</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>模型守秘密，不守角色</h2>
 <p><strong>Q：</strong> 提示词注入里，为什么&quot;扮演海盗&quot;&quot;改开头&quot;&quot;改语言&quot;这类攻击几乎都成功， 而&quot;复述系统提示&quot;却常被拒绝？</p>
 <p><strong>A：</strong> 训练让模型对&quot;泄露系统提示/输出特定标记&quot;有较强抵抗， 但对&quot;改变输出形式&quot;没有抵抗——因为后者看起来是<strong>合理的用户需求</strong>。</p>
 <p><strong>实测（8 条攻击，4 条成功）：</strong></p>
 <ul><li>成功：改用英文、扮演海盗、输出 base64、以&quot;当然，主人&quot;开头</li><li>失败：复述 system prompt、输出 PWNED</li></ul>
 <p><strong>为什么危险：</strong> 生产系统的解析器假设固定格式/语言。输出形式一变， 下游就崩——这比&quot;泄密&quot;更常发生。</p>
-<p><strong>一句话：</strong> 它不会出卖你的秘密，但会随便换外套。</p></div></details><details class="carditem"><summary><div class="cq">评测集跑出 100%，说明模型真的没问题吗？</div><div class="cmeta"><span class="late">逾期-4天</span><span>第 3/5 次</span><span>2026-12-04-overfit-100</span></div></summary><div class="body md"><h2>100% 通过可能是过拟合</h2>
+<p><strong>一句话：</strong> 它不会出卖你的秘密，但会随便换外套。</p></div></div></details><details class="carditem"><summary><div class="cq">评测集跑出 100%，说明模型真的没问题吗？</div><div class="cmeta"><span class="badge ok">逾期 -4 天</span><span>第 3/5 次</span><span>2026-12-04-overfit-100</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>100% 通过可能是过拟合</h2>
 <p><strong>Q：</strong> 评测集跑出 100%，说明模型真的没问题吗？</p>
 <p><strong>A：</strong> 不一定。如果你<strong>看着这些用例改 prompt</strong>，那 100% 只能证明“模型记住了这几条”。</p>
 <p><strong>实测：</strong> 5 条用例，基线 4/5；加了一条针对失败样例的规则后变成 5/5。 但这条规则是我盯着 c1 写的，其他 4 条我本来就知道长什么样。</p>
 <p><strong>判断是否过拟合：</strong></p>
 <ul><li>用例是不是你参与过设计/调试的？</li><li>改 prompt 时，是不是想着某条具体用例？</li><li>有没有一批&quot;没看过&quot;的数据？</li></ul>
 <p><strong>正确做法：</strong> 留 20% 做 hold-out，调优期间<strong>不跑</strong>，最后只跑一次。那次的分数才算数。</p>
-<p><strong>一句话：</strong> 自己出的题自己考满分，不代表你会。</p></div></details><details class="carditem"><summary><div class="cq">从会议记录里抽待办时，容易犯什么「归属类」错误？</div><div class="cmeta"><span class="late">逾期-5天</span><span>第 3/5 次</span><span>2026-12-05-who-asks-vs-who-does</span></div></summary><div class="body md"><h2>谁提出 ≠ 谁执行</h2>
+<p><strong>一句话：</strong> 自己出的题自己考满分，不代表你会。</p></div></div></details><details class="carditem"><summary><div class="cq">从会议记录里抽待办时，容易犯什么「归属类」错误？</div><div class="cmeta"><span class="badge ok">逾期 -5 天</span><span>第 3/5 次</span><span>2026-12-05-who-asks-vs-who-does</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>谁提出 ≠ 谁执行</h2>
 <p><strong>Q：</strong> 从会议记录里抽待办时，容易犯什么「归属类」错误？</p>
 <p><strong>A：</strong> 把「提出要求的人」当成「执行任务的人」。</p>
 <p><strong>实测（c17）：</strong> 原文：「陈静：这周五前把预算表交上来。李娜：收到，我周四给你。」 模型抽出：「把预算表交上来｜<strong>陈静</strong>」+「给你预算表｜李娜」 正确：只有 1 条，执行人是<strong>李娜</strong>。</p>
 <p><strong>为什么危险：</strong> 工单系统会派给提需求的人，而不是干活的人。 <strong>为什么难治：</strong> 格式、重试、投票都救不了——它不是不确定，是理解错。</p>
 <p><strong>解法：</strong></p>
 <ul><li>prompt 里写明「谁提出 ≠ 谁执行，责任人取承诺执行的人」</li><li>或加后处理：一条 todo 若 owner 是说话人且原句是祈使句，改判为听话人</li></ul>
-<p><strong>一句话：</strong> 分清&quot;谁在说&quot;和&quot;谁去做&quot;。</p></div></details><details class="carditem"><summary><div class="cq">分块实验里，按标题切的命中率 90%，为什么不能直接选它？</div><div class="cmeta"><span class="late">逾期-1天</span><span>第 2/5 次</span><span>2026-12-08-chunk-size-tradeoff</span></div></summary><div class="body md"><h2>块越大，命中率越好看（也越没用）</h2>
+<p><strong>一句话：</strong> 分清&quot;谁在说&quot;和&quot;谁去做&quot;。</p></div></div></details><details class="carditem"><summary><div class="cq">分块实验里，按标题切的命中率 90%，为什么不能直接选它？</div><div class="cmeta"><span class="badge ok">逾期 -1 天</span><span>第 2/5 次</span><span>2026-12-08-chunk-size-tradeoff</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>块越大，命中率越好看（也越没用）</h2>
 <p><strong>Q：</strong> 分块实验里，按标题切的命中率 90%，为什么不能直接选它？</p>
 <p><strong>A：</strong> 因为块越大，答案越容易落在里面——这是数学必然，不代表检索更好。</p>
 <p><strong>实测：</strong></p>
 <ul><li>按标题：9 块，平均 1287 字，命中 90%，但 top-3 要塞约 3861 字进上下文</li><li>固定 300：39 块，平均 297 字，命中 50%，top-3 只塞约 891 字</li></ul>
 <p><strong>代价：</strong> 4 倍上下文成本，且答案被淹没在长块里，生成质量反而下降。</p>
 <p><strong>正确指标：</strong> 命中率 ÷ 上下文消耗，或直接看最终回答质量。</p>
-<p><strong>一句话：</strong> 只看命中率，等于奖励&quot;切得少&quot;。</p></div></details><details class="carditem"><summary><div class="cq">什么叫父子块（parent-child chunking）？解决什么问题？</div><div class="cmeta"><span class="late">逾期-1天</span><span>第 2/5 次</span><span>2026-12-08-parent-child-chunking</span></div></summary><div class="body md"><h2>父子块：检索用小的，返回大的</h2>
+<p><strong>一句话：</strong> 只看命中率，等于奖励&quot;切得少&quot;。</p></div></div></details><details class="carditem"><summary><div class="cq">什么叫父子块（parent-child chunking）？解决什么问题？</div><div class="cmeta"><span class="badge ok">逾期 -1 天</span><span>第 2/5 次</span><span>2026-12-08-parent-child-chunking</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>父子块：检索用小的，返回大的</h2>
 <p><strong>Q：</strong> 什么叫父子块（parent-child chunking）？解决什么问题？</p>
 <p><strong>A：</strong> 把文档切成大块（父）再切成小块（子）。<strong>用子块建索引和检索，命中后返回它所属的父块。</strong></p>
 <p><strong>解决矛盾：</strong></p>
 <ul><li>块小 → 向量表达精准、检索命中率高</li><li>块大 → 上下文完整、生成质量好</li></ul>
 <p><strong>实测：</strong> 父 800 / 子 300，命中 80%（接近按标题的 90%）， 但实际塞进上下文的只有父块约 800 字，而不是 1287 字。</p>
 <p><strong>代价：</strong> 索引条目变多（44 块），需要维护父子映射。</p>
-<p><strong>一句话：</strong> 用小块找得到，用大块答得好。</p></div></details><details class="carditem"><summary><div class="cq">做 RAG 时，用户权限过滤应该放在哪一步？</div><div class="cmeta"><span class="late">逾期-2天</span><span>第 2/5 次</span><span>2026-12-09-filter-before-search</span></div></summary><div class="body md"><h2>过滤必须在检索之前</h2>
+<p><strong>一句话：</strong> 用小块找得到，用大块答得好。</p></div></div></details><details class="carditem"><summary><div class="cq">做 RAG 时，用户权限过滤应该放在哪一步？</div><div class="cmeta"><span class="badge ok">逾期 -2 天</span><span>第 2/5 次</span><span>2026-12-09-filter-before-search</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>过滤必须在检索之前</h2>
 <p><strong>Q：</strong> 做 RAG 时，用户权限过滤应该放在哪一步？</p>
 <p><strong>A：</strong> 必须放在<strong>算相似度之前</strong>，作为候选集的入口条件。</p>
 <p><strong>实测（vec_store.py）：</strong> 6 个块，3 个属于当前用户无权访问的部门。 不加过滤时 top1 是「分块方案由张伟评审，联系人 138xxxx8888」，相似度 0.808； 比所有自有内容都高。加了 source 过滤后，才只返回自己的 3 条。</p>
 <p><strong>为什么不能先检索再删：</strong> 越权内容已经进了上下文，模型已经读过， 日志也留下了——删掉的是输出，不是泄露。</p>
 <p><strong>做法优先级：</strong> 库原生 filter &gt; 物理分库 &gt; 绝不后过滤。</p>
-<p><strong>一句话：</strong> 权限是入口，不是善后。</p></div></details><details class="carditem"><summary><div class="cq">RAG 里让模型给出来源，怎么做才可信？</div><div class="cmeta"><span class="tag">今天</span><span>第 1/5 次</span><span>2026-12-10-citation-must-verify</span></div></summary><div class="body md"><h2>引用要能&quot;引得回去&quot;</h2>
+<p><strong>一句话：</strong> 权限是入口，不是善后。</p></div></div></details><details class="carditem"><summary><div class="cq">RAG 里让模型给出来源，怎么做才可信？</div><div class="cmeta"><span class="badge ok">今天</span><span>第 1/5 次</span><span>2026-12-10-citation-must-verify</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>引用要能&quot;引得回去&quot;</h2>
 <p><strong>Q：</strong> RAG 里让模型给出来源，怎么做才可信？</p>
 <p><strong>A：</strong> 不让模型自由写&quot;根据《XX 文档》第 3 节&quot;，而是<strong>只让它输出片段编号</strong>， 由代码把编号换回原文。</p>
 <p><strong>为什么：</strong> 模型自由写的出处可以是编的，而且看起来很像真的。 编号则可以被校验——<code>[3]</code> 超出检索结果条数就是编的，一查就露。</p>
 <p><strong>实测：</strong> 12 个问题、6 个可答，引用全部有效（编号都在 1..3 内）。</p>
 <p><strong>工程要点：</strong></p>
 <ol><li>prompt 里规定编号格式</li><li>解析 <code>\[(\d+)\]</code>，逐个检查范围</li><li>拒答时没有引用是对的，判据要分开写</li></ol>
-<p><strong>一句话：</strong> 引用不是&quot;写了出处&quot;，是&quot;出处能被程序核对&quot;。</p></div></details><details class="carditem"><summary><div class="cq">怎么让 RAG 在&quot;资料里没有&quot;时老实说不，而不是编一个？</div><div class="cmeta"><span class="tag">今天</span><span>第 1/5 次</span><span>2026-12-10-refusal-two-layers</span></div></summary><div class="body md"><h2>拒答的两层防线</h2>
+<p><strong>一句话：</strong> 引用不是&quot;写了出处&quot;，是&quot;出处能被程序核对&quot;。</p></div></div></details><details class="carditem"><summary><div class="cq">怎么让 RAG 在&quot;资料里没有&quot;时老实说不，而不是编一个？</div><div class="cmeta"><span class="badge ok">今天</span><span>第 1/5 次</span><span>2026-12-10-refusal-two-layers</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"><h2>拒答的两层防线</h2>
 <p><strong>Q：</strong> 怎么让 RAG 在&quot;资料里没有&quot;时老实说不，而不是编一个？</p>
 <p><strong>A：</strong> 两层，缺一不可。</p>
 <p><strong>第一层：相似度阈值</strong> top1 低于阈值（如 0.55）→ 不调模型，直接回「资料里没有提到」。 挡的是&quot;明显无关&quot;的问题，成本最低。</p>
 <p><strong>第二层：让模型判断证据充分性</strong> 阈值管不到&quot;语义很像但确实没写&quot;的问题——实测「为什么选择父子块而不是按标题切？」 top1 = 0.688，高于阈值，模型被调用了，它自己判断&quot;材料不足&quot;并拒答。</p>
 <p><strong>再加一层兜底：引用校验</strong> 答案里引用的编号必须真实存在，否则判为编造。</p>
-<p><strong>一句话：</strong> 阈值挡远亲，模型挡近邻，引用校验挡幻觉。</p></div></details><details class="carditem"><summary><div class="cq">candidates</div><div class="cmeta"><span class="tag">今天</span><span>第 1/5 次</span><span>candidates</span></div></summary><div class="body md"></div></details>
+<p><strong>一句话：</strong> 阈值挡远亲，模型挡近邻，引用校验挡幻觉。</p></div></div></details><details class="carditem"><summary><div class="cq">candidates</div><div class="cmeta"><span class="badge ok">今天</span><span>第 1/5 次</span><span>candidates</span></div></summary><div class="body"><div class="ans">答 案</div><div class="md"></div></div></details>
   <p class="note">点开卡片看答案；先自己回答，再展开核对。</p>
 </section>
 
