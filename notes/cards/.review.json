@@ -146,8 +146,8 @@
   },
   "2026-12-09-filter-before-search.md": {
     "created": "2026-12-09",
-    "step": 1,
-    "next": "2026-12-13"
+    "step": 2,
+    "next": "2026-12-20"
   },
   "2026-12-09-filter-strategies.md": {
     "created": "2026-12-09",
@@ -173,5 +173,15 @@
     "created": "2026-12-11",
     "step": 1,
     "next": "2026-12-15"
+  },
+  "2026-12-12-ablation-howto.md": {
+    "created": "2026-12-12",
+    "step": 1,
+    "next": "2026-12-16"
+  },
+  "2026-12-12-metric-vs-param.md": {
+    "created": "2026-12-12",
+    "step": 1,
+    "next": "2026-12-16"
   }
 }
