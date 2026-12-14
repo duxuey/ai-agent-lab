@@ -109,35 +109,40 @@ def answer(query):
             "top": top, "cited": cited, "cite_ok": cite_ok}
 
 
-print(f"材料 {len(CHUNKS)} 条，问题 {len(QUESTIONS)} 个，拒答阈值 {THRESHOLD}\n")
+def main():
+    print(f"材料 {len(CHUNKS)} 条，问题 {len(QUESTIONS)} 个，拒答阈值 {THRESHOLD}\n")
 
-hit_ok = 0
-refuse_ok = 0
-cite_ok = 0
-answerable = [q for q in QUESTIONS if q[1]]
-unanswerable = [q for q in QUESTIONS if not q[1]]
+    hit_ok = 0
+    refuse_ok = 0
+    cite_ok = 0
+    answerable = [q for q in QUESTIONS if q[1]]
+    unanswerable = [q for q in QUESTIONS if not q[1]]
 
-for q, expect in QUESTIONS:
-    res = answer(q)
-    flag = ""
-    if expect is None:                        # 资料里没有的题
-        good = res["refused"]
-        refuse_ok += good
-        flag = "拒答✓" if good else "误答✗"
-    else:                                     # 有答案的题
-        good = (not res["refused"]) and (expect in res["text"])
-        hit_ok += good
-        flag = "答对✓" if good else "答错✗"
-        cite_ok += res["cite_ok"]
-    print(f"[top={res['top']:.3f}] {q}")
-    print(f"    → {res['text'][:70]}")
-    cite_txt = "—（拒答无需引用）" if res["refused"] else (
-        f"{res['cited']} " + ("有效" if res["cite_ok"] else "无效（编造了编号）"))
-    print(f"    {flag}  引用={cite_txt}")
+    for q, expect in QUESTIONS:
+        res = answer(q)
+        flag = ""
+        if expect is None:                        # 资料里没有的题
+            good = res["refused"]
+            refuse_ok += good
+            flag = "拒答✓" if good else "误答✗"
+        else:                                     # 有答案的题
+            good = (not res["refused"]) and (expect in res["text"])
+            hit_ok += good
+            flag = "答对✓" if good else "答错✗"
+            cite_ok += res["cite_ok"]
+        print(f"[top={res['top']:.3f}] {q}")
+        print(f"    → {res['text'][:70]}")
+        cite_txt = "—（拒答无需引用）" if res["refused"] else (
+            f"{res['cited']} " + ("有效" if res["cite_ok"] else "无效（编造了编号）"))
+        print(f"    {flag}  引用={cite_txt}")
 
-print("\n" + "=" * 60)
-print(f"可答题  答对 {hit_ok}/{len(answerable)}")
-print(f"不可答题 拒答 {refuse_ok}/{len(unanswerable)}   （误答 {len(unanswerable)-refuse_ok} 条）")
-print("  注：最后两题是「高相似但无答案」的硬题，最能暴露固定阈值的局限")
-print(f"引用有效率 {cite_ok}/{len(answerable)}")
-print("\n两个指标必须一起看：只报答对率会掩盖乱答，只报拒答率会掩盖什么都答不出。")
+    print("\n" + "=" * 60)
+    print(f"可答题  答对 {hit_ok}/{len(answerable)}")
+    print(f"不可答题 拒答 {refuse_ok}/{len(unanswerable)}   （误答 {len(unanswerable)-refuse_ok} 条）")
+    print("  注：最后两题是「高相似但无答案」的硬题，最能暴露固定阈值的局限")
+    print(f"引用有效率 {cite_ok}/{len(answerable)}")
+    print("\n两个指标必须一起看：只报答对率会掩盖乱答，只报拒答率会掩盖什么都答不出。")
+
+
+if __name__ == "__main__":
+    main()
