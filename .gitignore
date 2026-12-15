@@ -27,3 +27,7 @@ build/
 
 # Logs
 *.log
+
+# 生成的向量库
+data/vectors.db
+data/chroma/
