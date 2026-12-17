@@ -1,0 +1,10 @@
+{"id": "q51", "query": "钱的事谁管？", "expected_doc": 7, "difficulty": "hard"}
+{"id": "q52", "query": "出了问题多久必须收手？", "expected_doc": 6, "difficulty": "hard"}
+{"id": "q53", "query": "出状况时的兜底安排是什么？", "expected_doc": 6, "difficulty": "hard"}
+{"id": "q54", "query": "系统出问题怎么退回去？", "expected_doc": 6, "difficulty": "hard"}
+{"id": "q55", "query": "这次改动是让谁去跟的？", "expected_doc": 8, "difficulty": "hard"}
+{"id": "q56", "query": "记录能留多久？", "expected_doc": 9, "difficulty": "hard"}
+{"id": "q57", "query": "这版什么时候能上？", "expected_doc": 5, "difficulty": "hard"}
+{"id": "q58", "query": "这个问答系统内部叫什么？", "expected_doc": 0, "difficulty": "hard"}
+{"id": "q59", "query": "把文字变成数字那一步用什么？", "expected_doc": 1, "difficulty": "hard"}
+{"id": "q60", "query": "花了多少钱？", "expected_doc": 7, "difficulty": "hard"}
