@@ -96,8 +96,8 @@
   },
   "2026-12-01-systematic-vs-random-error.md": {
     "created": "2026-12-01",
-    "step": 2,
-    "next": "2026-12-18"
+    "step": 3,
+    "next": "2027-01-02"
   },
   "2026-12-01-vote-is-not-truth.md": {
     "created": "2026-12-01",
@@ -126,13 +126,13 @@
   },
   "2026-12-07-semantic-vs-keyword.md": {
     "created": "2026-12-07",
-    "step": 2,
-    "next": "2026-12-18"
+    "step": 3,
+    "next": "2027-01-02"
   },
   "2026-12-07-why-hybrid-search.md": {
     "created": "2026-12-07",
-    "step": 2,
-    "next": "2026-12-18"
+    "step": 3,
+    "next": "2027-01-02"
   },
   "2026-12-08-chunk-size-tradeoff.md": {
     "created": "2026-12-08",
@@ -186,13 +186,13 @@
   },
   "2026-12-14-rrf-cannot-fix-bad-retrieval.md": {
     "created": "2026-12-14",
-    "step": 1,
-    "next": "2026-12-18"
+    "step": 2,
+    "next": "2026-12-25"
   },
   "2026-12-14-rrf-ranks-not-scores.md": {
     "created": "2026-12-14",
-    "step": 1,
-    "next": "2026-12-18"
+    "step": 2,
+    "next": "2026-12-25"
   },
   "2026-12-15-dont-die-on-a-library.md": {
     "created": "2026-12-15",
@@ -213,5 +213,15 @@
     "created": "2026-12-16",
     "step": 1,
     "next": "2026-12-20"
+  },
+  "2026-12-17-eval-set-must-be-hard.md": {
+    "created": "2026-12-17",
+    "step": 1,
+    "next": "2026-12-21"
+  },
+  "2026-12-17-rrf-can-hurt.md": {
+    "created": "2026-12-17",
+    "step": 1,
+    "next": "2026-12-21"
   }
 }
